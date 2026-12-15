@@ -40,8 +40,38 @@
 @media(max-width:620px){#fuerwierk .pair{grid-template-columns:1fr}#fuerwierk article{padding:14px}.hero h1{font-size:clamp(25px,8.5vw,47px)}}
 @media print{#fuerwierk *{color:black!important;background:white!important}#fuerwierk article{padding:8px;margin:6px 0}#fuerwierk p{margin:4px 0;font-size:12px}#fuerwierk details{display:none}#fuerwierk :is(input,select){padding:3px}#fuerwierk .pair{grid-template-columns:1fr 1fr}}
 </style>
+<style>
+#start .hero{background:#071637;min-height:clamp(280px,36vw,410px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+#start .hero:before{display:none}#start .hero:after{inset:0;background:linear-gradient(90deg,#061538 1%,#09235be6 22%,transparent 57%);transform:none;mask-image:none;z-index:-1}
+#start .hero img{position:absolute;right:-5%;width:89%;height:100%;top:0;object-fit:cover;object-position:50% 62%;z-index:-2}
+#start .hero h1{font-size:clamp(32px,5vw,56px)}
+#start .hero small{z-index:1;position:absolute;bottom:10px;right:12px;background:#081128d9;padding:4px 10px;color:white;font:italic bold 13px Arial}
+@media(min-width:751px){#tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}#tiles a{padding:15px}#tiles svg{height:110px;margin:6px 0 15px}#tiles h2{font-size:clamp(18px,2.4vw,25px)}}
+@media(max-width:650px){#start .hero{min-height:0;padding:16px 16px 0;display:block}#start .hero img{display:block;position:relative;right:auto;width:calc(100% + 32px);height:auto;margin:0 -16px;aspect-ratio:1.88;object-position:center 62%;z-index:0}#start .hero:after{display:none}#start .hero h1{margin:12px 0;font-size:clamp(29px,8vw,40px)}#start .hero strong{display:none}}
+#atelier b,#atelier output{color:#ffe328}#atelier .millgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#atelier :is(input,select){display:block;width:100%;margin-top:5px;border:1px solid #53627a;padding:12px;background:#10151c;color:white;border-radius:6px;font:inherit}
+#atelier label{display:block;margin:10px 0;min-width:0}#atelier output{display:block;font-weight:800;font-size:clamp(21px,4vw,38px);overflow-wrap:anywhere}
+#atelier .answer{background:#102962;border-left:4px solid #ffe328;padding:18px;margin:16px 0}
+#atelier small{display:block;margin-top:8px}#atelier p{color:#d7e2ee}
+@media(max-width:560px){#atelier .millgrid{grid-template-columns:1fr;gap:0}}
+@media print{#atelier *{color:black!important;background:white!important}}
+</style>
+<main id="atelier" hidden>
+<header><div><b>10 / ATELIER · FRÄSBÄNK</b><h1>Dréizuelrechner</h1></div><button class="noPrint" onclick="window.print()">Drécken / PDF</button></header>
+<article>
+<label>Geschier<select id="opTool"><option value="drill">Buerer</option><option value="mill">Fräser</option></select></label>
+<div class="millgrid"><label><span id="opLabel">Buererduerchmiesser D (mm)</span><input id="opDia" inputmode="decimal" placeholder="z. B. 10"></label>
+<label>Schnëttvitess vᶜ (m/min)<input id="opSpeed" inputmode="decimal" placeholder="z. B. 25"></label></div>
+<small id="opHelp"></small>
+<div class="answer" aria-live="polite"><b>BERECHENT DRÉIZUEL</b><output id="opResult">–</output><small id="opCalc"></small></div>
+<h2>Stufe vun der Fräsbänk</h2>
+<label>Disponibel Dréizuelen (U/min, fakultativ)<input id="opSteps" placeholder="z. B. 250  400  630  800  1000  1250"></label>
+<small>Trenn d’Stufe mat engem Espace oder engem Semikolon. Déi héchst Stuf bis zur berechenter Dréizuel gëtt gewisen.</small>
+<div aria-live="polite"><output id="opGear"></output><p id="opActual"></p></div>
+<small>Kontrolléier d’Grenze vum Geschier, der Opnam an der Maschinn. D’Beispiller an de Felder weisen d’Format.</small>
+</article><p>n = (1 000 × vᶜ) / (π × D)</p><small id="opSave"></small></main>
 <main id="start">
-<div class="hero"><b>SUZUKI &nbsp; / &nbsp; LT-R 450</b><h1>Medernach<br><em>Quad Racing</em></h1><strong style="color:white;font-style:italic">Testprotokoller &amp; Astellungen</strong></div>
+<div class="hero"><small>LE TOUQUET · 2024</small><img src="touquet.jpg" alt="Quad am Sand beim Touquet 2024"><b>SUZUKI &nbsp; / &nbsp; LT-R 450</b><h1>Medernach<br><em>Quad Racing</em></h1><strong style="color:white;font-style:italic">Testprotokoller &amp; Astellungen</strong></div>
 <div id="tiles"></div>
 <small>Deng Donnéeë bleiwen an dësem Browser. Fir eng Kopie kanns du all Test als PDF späicheren.</small>
 </main>
@@ -175,10 +205,11 @@ const areas=[
 ['auspuff','Auspuff','Vergläich déi 8 Varianten a kontrolléier deng dB-Wäerter.','M17 66h24l12-12h87l12 10h26v12h-26l-12 10H53L41 76H17z M55 54v32m82-32v32M70 62h50m-50 7h33M88 54V42h17v12'],
 ['fuerwierk','Fuerwierk','FOX X EVOL oder ELKA Stage 5 · Wiel däi Fuerwierk.','M93 27a7 7 0 1 0 14 0a7 7 0 1 0-14 0M93 113a7 7 0 1 0 14 0a7 7 0 1 0-14 0M100 34v9m0 53v10M80 43h40M80 96h40M90 43v53m20-53v53M78 52l44-6m-44 17 44-6m-44 17 44-6m-44 17 44-6M78 94l44-6'],
 ['motor','Motor','Dokumentéier d’Motorastellungen an d’Resultater vum Test.','M70 28h60v46l-12 8H82l-12-8zM70 37h60M70 45h60M92 82v20l-5 8a14 14 0 1 0 26 0l-5-8V82M92 63a8 8 0 1 0 16 0a8 8 0 1 0-16 0M95 116a5 5 0 1 0 10 0a5 5 0 1 0-10 0']
+ ,['atelier','Atelier','Berechent d’Dréizuel fir Buerer a Fräser op der Fräsbänk.','M84 12H116V56L111 64V116L100 130L89 116V64L84 56Z M84 53H116 M89 64Q113 73 111 92 M89 81Q113 90 111 109 M89 99Q107 106 108 119 M111 64L102 70 M89 116L98 109']
 ]
 for(const [i,[id,name,desc,path]] of areas.entries()){
-$('tiles').insertAdjacentHTML('beforeend',`<a href="#${id}"><b>0${i+1}</b><svg viewBox="0 0 200 140" aria-hidden="true"><g transform="rotate(${i===0?-20:24} 100 70)"><path d="${path}" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><h2>${name}</h2><p>${desc}</p><span>Opmaachen →</span></a>`)
-if(!i)continue
+$('tiles').insertAdjacentHTML('beforeend',`<a href="#${id}"><b>${id==="atelier"?"10":"0"+(i+1)}</b><svg viewBox="0 0 200 140" aria-hidden="true"><g transform="rotate(${i===0?-20:24} 100 70)"><path d="${path}" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><h2>${name}</h2><p>${desc}</p><span>Opmaachen →</span></a>`)
+if(!i||id==='atelier')continue
 let page=$(id),storageKey='ltr450-'+id+'-v1'
 const labels=['Testdatum','Streck',...(i===1?['Drockstuf vir (Klicken)','Zuchstuf vir (Klicken)','Drockstuf hannen (Klicken)','Zuchstuf hannen (Klicken)','Duerchhang vir (mm)','Duerchhang hannen (mm)']:['Betribsstonnen (h)','Lofttemperatur (°C)','Motorastellung','Dréizuel (U/min)']),'Testresultat an Notizen']
 page.innerHTML=`<header><div><b>SUZUKI LT-R 450</b><h1>${name}</h1></div><button class="noPrint" onclick="window.print()">Drécken / PDF</button></header><p>Hei bleift de leschten Test gespäichert. Späicher en als PDF, éier s du d’Wäerter iwwerschreifs.</p><article class="fields">${labels.map((l,n)=>'<label>'+l+(n===labels.length-1?'<textarea rows="5"></textarea>':'<input type="'+(n?'text':'date')+'">')+'</label>').join('')}</article><small class="noPrint" role="status"></small>`
@@ -376,6 +407,41 @@ $('elPrint').textContent=$('elNotes').value
 }
 ek.oninput=()=>{refreshElka();try{localStorage.setItem(storeKey,JSON.stringify(Object.fromEntries(controls.map(f=>[f.id,f.value]))));$('elStatus').textContent='ELKA · Lokal am Browser gespäichert.'}catch{$('elStatus').textContent='Späicheren net méiglech. Maach eng PDF-Kopie.'}}
 refreshElka()
+}
+</script><script>
+{
+const key='mqr-workshop-1',num=x=>/^\d+(?:[.,]\d+)?$/.test(x.trim())?Number(x.trim().replace(',','.')):NaN
+const fmt=x=>x.toLocaleString('de-DE',{maximumFractionDigits:2})
+let st={drill:{},mill:{},steps:'',mode:'drill'}
+try{let v=JSON.parse(localStorage.getItem(key));if(v?.drill&&v?.mill&&['drill','mill'].includes(v.mode))st=v}catch{}
+function loadTool(){
+$('opTool').value=st.mode;$('opSteps').value=st.steps
+$('opDia').value=st[st.mode].d||'';$('opSpeed').value=st[st.mode].v||''
+$('opLabel').textContent=st.mode==='mill'?'Wierksame Fräsduerchmiesser D (mm)':'Buererduerchmiesser D (mm)'
+$('opHelp').textContent=(st.mode==='mill'?'Benotz de Schnëttduerchmiesser bei der gewielter Fräsdéift. ':'Benotz den Duerchmiesser vum Buerer. ')+'Huel d’Schnëttvitess aus den Hierstellerdate fir däi Geschier an d’Material.'
+}
+function calc(){
+let a=$('opDia').value,b=$('opSpeed').value,d=num(a),v=num(b),n=1000*v/(Math.PI*d)
+$('opGear').textContent='';$('opActual').textContent='';$('opResult').textContent='–'
+if(!a.trim()||!b.trim()){$('opCalc').textContent='Gëff den Duerchmiesser an d’Schnëttvitess an.';return}
+if(!(d>0&&v>0&&Number.isFinite(n)&&n>=0.01&&n<1e10)){$('opCalc').textContent='Kontrolléier béid Wäerter a benotz positiv Zuelen.';return}
+$('opResult').textContent=fmt(n)+' U/min'
+$('opCalc').textContent='1 000 × '+b+' / (π × '+a+')'
+let raw=$('opSteps').value.trim()
+if(!raw)return
+let steps=raw.split(/[;\s]+/).filter(Boolean).map(num)
+if(!steps.length||steps.some(x=>!Number.isFinite(x)||x<=0)){$('opActual').textContent='Gëff positiv Dréizuelen an, getrennt mat Espacen oder Semikolonen.';return}
+let rpm=steps.filter(x=>x<=n).sort((a,b)=>b-a)[0]
+if(!rpm){$('opActual').textContent='All aginne Stufe leien iwwer der berechenter Dréizuel.';return}
+$('opGear').textContent='Stuf · '+fmt(rpm)+' U/min'
+$('opActual').textContent='Effektiv Schnëttvitess · '+fmt(Math.PI*d*rpm/1000)+' m/min'
+}
+$('atelier').oninput=e=>{
+if(e.target===$('opTool')){st.mode=e.target.value;loadTool()}
+st[st.mode]={d:$('opDia').value,v:$('opSpeed').value};st.steps=$('opSteps').value;calc()
+try{localStorage.setItem(key,JSON.stringify(st));$('opSave').textContent='Wäerter lokal gespäichert.'}catch{$('opSave').textContent='Späicheren net méiglech.'}
+}
+loadTool();calc()
 }
 </script></html>
 
