@@ -17,10 +17,31 @@
 @media(max-width:750px){#tiles,.fields{grid-template-columns:1fr}#tiles a{padding:16px;display:block}#tiles svg{width:30%;height:100px;float:right;margin:0 0 0 8px}#tiles h2{font-size:22px;margin:5px 0}#tiles span{padding:0}}
 @media print{#back,.noPrint{display:none}.fields input{color:black}.fields label{color:black}}
 </style>
+<style>
+#start{--yellow:#ffe328;--blue:#1250ef}
+#start .hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(20px,4vw,48px);background:linear-gradient(112deg,#123077,#104af0 67%,#082978);border-bottom:6px solid var(--yellow);margin-bottom:20px}
+.hero:after{content:"";position:absolute;inset:0 0 0 58%;background:repeating-conic-gradient(#fff3 0 25%,transparent 0 50%) 0 0/54px 54px;transform:skew(-20deg) scale(1.3);mask-image:linear-gradient(90deg,transparent,#000);z-index:-2}
+.hero:before{content:"450";position:absolute;right:-.04em;bottom:-.21em;font:italic 1000 clamp(100px,21vw,250px) Arial;color:#061a5266;z-index:-1}
+.hero h1{font:italic 1000 clamp(28px,6.6vw,76px)/.95 Arial;letter-spacing:-.055em;text-transform:uppercase;text-shadow:3px 4px #071947;margin:22px 0}
+.hero em,#start b,#start span{color:var(--yellow)}
+.hero b{background:#0b152d;display:inline-block;padding:8px 14px;transform:skew(-10deg)}
+#tiles{margin:18px 0}#tiles a{border-radius:3px;border-top:4px solid var(--blue);background:linear-gradient(130deg,#1d273d,#111620);position:relative}
+#tiles a:is(:hover,:focus-visible){border-color:var(--yellow);background:#102861}
+#tiles b{font:italic 900 24px Arial}#tiles svg{color:#fff;background:repeating-linear-gradient(115deg,transparent 0 10px,#477ada12 10px 12px)}
+#tiles h2{font-style:italic;text-transform:uppercase}
+#fuerwierk h2{margin:8px 0 12px}#fuerwierk b,#fuerwierk strong{color:#ffe328}
+#fuerwierk article{border-top:3px solid #326aff;border-radius:6px}
+#fuerwierk p{max-width:76ch;color:#ccd5e2}
+#fuerwierk .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#fuerwierk :is(select,input){display:block;color:white;background:#10151c;font:inherit;width:100%;min-width:0;border:1px solid #516179;border-radius:6px;padding:10px;margin-top:5px}
+#fuerwierk select{white-space:normal;height:auto}#fuerwierk .tip{border-left:4px solid #ffe328;padding:14px;background:#111a2b;margin:14px 0;line-height:1.55}
+#fuerwierk summary{cursor:pointer;font-weight:bold;padding:10px 0}#fuerwierk label{display:block;min-width:0}#fuerwierk output{display:block;margin:10px 0;color:#ffe328}
+#fuerwierk .warn{color:#ff997d;font-weight:bold}
+@media(max-width:620px){#fuerwierk .pair{grid-template-columns:1fr}#fuerwierk article{padding:14px}.hero h1{font-size:clamp(25px,8.5vw,47px)}}
+@media print{#fuerwierk *{color:black!important;background:white!important}#fuerwierk article{padding:8px;margin:6px 0}#fuerwierk p{margin:4px 0;font-size:12px}#fuerwierk details{display:none}#fuerwierk :is(input,select){padding:3px}#fuerwierk .pair{grid-template-columns:1fr 1fr}}
+</style>
 <main id="start">
-<b>SUZUKI &nbsp; / &nbsp; LT-R 450</b>
-<h1>Meng Tester</h1>
-<small>Wiel e Beräich fir deng Astellungen a Miessungen anzedroen.</small>
+<div class="hero"><b>SUZUKI &nbsp; / &nbsp; LT-R 450</b><h1>Medernach<br><em>Quad Racing</em></h1><strong style="color:white;font-style:italic">Testprotokoller &amp; Astellungen</strong></div>
 <div id="tiles"></div>
 <small>Deng Donnéeë bleiwen an dësem Browser. Fir eng Kopie kanns du all Test als PDF späicheren.</small>
 </main>
@@ -97,7 +118,7 @@ show(models[7]);update()
 <script>
 const areas=[
 ['auspuff','Auspuff','Vergläich déi 8 Varianten a kontrolléier deng dB-Wäerter.','M17 66h24l12-12h87l12 10h26v12h-26l-12 10H53L41 76H17z M55 54v32m82-32v32M70 62h50m-50 7h33M88 54V42h17v12'],
-['fuerwierk','Fuerwierk','Hal d’Dämpferastellungen an den Duerchhang fest.','M93 27a7 7 0 1 0 14 0a7 7 0 1 0-14 0M93 113a7 7 0 1 0 14 0a7 7 0 1 0-14 0M100 34v9m0 53v10M80 43h40M80 96h40M90 43v53m20-53v53M78 52l44-6m-44 17 44-6m-44 17 44-6m-44 17 44-6M78 94l44-6'],
+['fuerwierk','Fuerwierk','FOX FLOAT X EVOL · Loftdrock, Dämpfung a Fuergefill.','M93 27a7 7 0 1 0 14 0a7 7 0 1 0-14 0M93 113a7 7 0 1 0 14 0a7 7 0 1 0-14 0M100 34v9m0 53v10M80 43h40M80 96h40M90 43v53m20-53v53M78 52l44-6m-44 17 44-6m-44 17 44-6m-44 17 44-6M78 94l44-6'],
 ['motor','Motor','Dokumentéier d’Motorastellungen an d’Resultater vum Test.','M70 28h60v46l-12 8H82l-12-8zM70 37h60M70 45h60M92 82v20l-5 8a14 14 0 1 0 26 0l-5-8V82M92 63a8 8 0 1 0 16 0a8 8 0 1 0-16 0M95 116a5 5 0 1 0 10 0a5 5 0 1 0-10 0']
 ]
 for(const [i,[id,name,desc,path]] of areas.entries()){
@@ -114,9 +135,69 @@ function route(){
 let current=areas.find(a=>a[0]===location.hash.slice(1)),target=current?current[0]:'start'
 for(let page of document.querySelectorAll('main'))page.hidden=page.id!==target
 $('back').hidden=!current
-document.title='LT-R 450 · '+(current?current[1]:'Meng Tester')
+document.title='LT-R 450 · '+(current?current[1]:'Medernach Quad Racing')
 window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',route);route()
+</script><script>
+{
+const fox=$('fuerwierk'),oldFields=[...fox.querySelectorAll('input,textarea')],oldStatus=fox.querySelector('[role=status]')
+const feel=[
+['Wiel däi Fuergefill','Wéini mierks du de Problem? Ënnerscheet tëschent dem éischte Stouss, enger Serie vu Bockelen an dem Ausfiederen.'],
+['Passt gutt','D’Front kënnt no engem Stouss séier an d’Fuerpositioun zréck a bleift roueg. Hal dës Astellung als Referenz fest.'],
+['Ze haart · kleng Bockelen','Drockstuf méi mëll maachen. Um Uelegbehälter 2 Klicks géint den Auerzäresënn opdréien. De Stoussdämpfer kann da méi liicht afiederen.'],
+['Ze mëll · schléit séier duerch','Wann d’Front scho bei mëttlere Bockelen duerchschléit, dréi d’Drockstuf 2 Klicks am Auerzäresënn zou. Dat bremst d’Afiederen.'],
+['Ze haart · eréischt no e puer Bockelen','D’Front huet tëschent de Bockelen ze wéineg Zäit fir auszefiederen. Maach d’Zuchstuf 2 Klicks géint den Auerzäresënn op.'],
+['De Guidon schléit zeréck · d’Front wippt no','D’Front fiedert ze séier aus. Dréi d’Zuchstuf 2 Klicks am Auerzäresënn zou. Si soll ouni Nowippen an d’Fuerpositioun zréckkommen.'],
+['Schléit nëmme bei grousse Stéiss duerch','Wann d’Héicht passt, erhéicht méi EVOL-Drock de Widderstand um Enn vum Federwee.',0,10],
+['Notzt ze wéineg Federwee bei grousse Stéiss','Wann d’Héicht passt, léisst manner EVOL-Drock méi Federwee zou.',0,-10],
+['Front ze déif','Méi MAIN-Drock hieft d’Front. Mooss d’Héicht duerno nach eng Kéier.',1,2],
+['Front ze héich','Manner MAIN-Drock senkt d’Front. Mooss d’Héicht duerno nach eng Kéier.',1,-2]]
+fox.innerHTML='<header><div><b>MEDERNACH QUAD RACING · LT-R 450</b><h1>Fuerwierk</h1></div><button class="noPrint" onclick="window.print()">Drécken / PDF</button></header>'+
+'<p>FOX FLOAT X EVOL · Front · 2006. Kontrolléier de Modell um Dämpfer. D’Startwäerter fir däi Quad an däi Gewiicht stinn um separate FOX-Setupblat.</p>'+
+'<article><b>01 / TEST</b><div class="pair" id="track"></div></article>'+
+'<article><b>02 / LOFTDROCK</b><h2>Fir d’éischt EVOL, duerno MAIN</h2><p>Stell de Quad sécher op e Stänner. Béid viischt Rieder musse fräi an der Loft sinn an d’Dämpfer ganz ausgefiedert. Benotz déi passend FOX-Pompel. Stell den Drock bei der Temperatur an, bei där s du fiers.</p>'+
+'<div class="pair"><div><h2>EVOL Chamber</h2><p>Bestëmmt de Widderstand um Enn vum Federwee. Méi Drock schützt besser géint Duerchschloen.</p><strong>Typesch 100–150 psi · Max. 300 psi</strong><div id="ev"></div></div><div><h2>MAIN Chamber</h2><p>Bestëmmt d’Fuerhéicht an d’Steifheet vun der Front beim Bremsen an an de Kéieren.</p><strong>Typesch 25–50 psi · Max. 100 psi</strong><div id="ma"></div></div></div><output id="air"></output><small>Déi typesch Beräicher si generell FOX-Angaben. Kontrolléier den Drock nei bei méi wéi 17 °C Temperaturënnerscheed.</small></article>'+
+'<article><b>03 / FUERHÉICHT</b><h2>Buedemfräiheet mam Fuerer</h2><p>Stell de Quad op eng flaach Plaz. Mat voller Ausrüstung e puer Mol afiederen, berouege loossen an sech sëtzen. Eng zweet Persoun moosst vum Buedem bis un de Kader oder d’Schutzplack, vir ënner der viischter Motorophängung an hannen op der Héicht vun de Foussrasten.</p><div class="pair" id="ride"></div><output id="balance"></output><small>FOX-Richtwäerter hannen · Motocross 178–203 mm, Cross-Country 203–229 mm. Vir ongeféier 6–13 mm méi héich. Den Duerchhang ass eng separat Mooss a läit typesch bei 35–45 % vum ganze Radfederwee.</small></article>'+
+'<article><b>04 / DÄMPFUNG</b><h2>Drockstuf an Zuchstuf</h2><p>D’Drockstuf (Compression) um Uelegbehälter bremst d’Afiederen. D’Zuchstuf (Rebound) ënnen um Dämpfer bremst d’Ausfiederen. Am Auerzäresënn gëtt d’Dämpfung méi staark. Ziel d’Klicke beim Opdréie vum liichten Uschlag aus. Ni mat Kraaft zoudréien.</p><div class="pair" id="clicks"></div></article>'+
+'<article><b>05 / FUERGEFILL</b><h2>Wéi reagéiert d’Front?</h2><label>Nom Test<select id="feeling">'+feel.map((x,i)=>'<option value="'+i+'">'+x[0]+'</option>').join('')+'</select></label><div class="tip" id="advice" role="status"></div><p>Änner pro Test just eng Astellung. Test ënner de selwechte Bedéngungen. Wann 2 Klicks ze vill waren, géi 1 Klick zeréck. Respektéier d’Uschléi an d’Drockgrenze vum Dämpfer.</p><div id="notesFox"></div></article>'+
+'<small>FOX Racing Shox · 2006 FLOAT X EVOL Owner’s Manual · 605-00-060 Rev. D · S. 4–7, 11–19 an 21. Nëmmen de leschten Test bleift an dësem Browser gespäichert.</small>'
+const fields=oldFields.slice()
+function field(parent,n,label,max){
+let el=fields[n]||document.createElement('input'),wrap=document.createElement('label')
+wrap.textContent=label;wrap.append(el);$(parent).append(wrap);fields[n]=el
+if(max){el.inputMode='decimal';el.placeholder='–'}
+}
+field('track',0,'Testdatum');field('track',1,'Streck')
+for(let i=0;i<6;i++)field('clicks',i+2,['Drockstuf vir (Klicken op)','Zuchstuf vir (Klicken op)','Drockstuf hannen (Klicken op)','Zuchstuf hannen (Klicken op)','Duerchhang vir (mm)','Duerchhang hannen (mm)'][i])
+field('notesFox',8,'Wat hues du geännert? Wéi huet et sech duerno ugefillt?')
+for(let j=0;j<4;j++)field(j<2?'ev':'ma',9+j,(j%2?'Riets':'Lénks')+' (psi)',true)
+field('ride',13,'Vir (mm)',true);field('ride',14,'Hannen (mm)',true);fields[15]=$('feeling')
+fox.append(document.createElement('br'),oldStatus)
+const keyFox='ltr450-fuerwierk-v1'
+try{let v=JSON.parse(localStorage.getItem(keyFox)||'[]');fields.slice(9).forEach((el,i)=>{if(v[i+9]!=null)el.value=v[i+9]})}catch{}
+function evaluateFox(){
+let vals=fields.slice(9,15).map(f=>{let s=f.value.trim().replace(',','.');return s===''?null:/^\d+(\.\d+)?$/.test(s)?Number(s):NaN})
+let invalid=false
+$('air').textContent=vals.slice(0,4).map((v,i)=>{
+let max=i<2?300:100,bad=v!==null&&(!(v>0)||v>max)
+fields[i+9].setAttribute('aria-invalid',String(bad))
+if(bad){invalid=true;return (i<2?'EVOL':'MAIN')+(i%2?' riets':' lénks')+' · Wäert préiwen! Max. '+max+' psi.'}
+return v===null?'':(i<2?'EVOL':'MAIN')+(i%2?' R':' L')+' '+(v/14.5038).toFixed(2)+' bar'
+}).filter(Boolean).join('   ·   ')
+$('air').className=invalid?'warn':''
+let [a,b]=vals.slice(4),diff=a-b
+$('balance').textContent=a===null||b===null?'':a>0&&b>0?'Vir − hannen = '+Number(diff.toFixed(1))+' mm · '+(diff<6?'Front relativ ze déif':diff>13?'Front relativ ze héich':'Am Richtberäich'):'Gëff zwou positiv Héichten an.'
+let [,tip,ch,step]=feel[+$('feeling').value]||feel[0]
+if(ch!==undefined){
+let max=ch?100:300,ps=vals.slice(2*ch,2*ch+2)
+if(invalid||ps.some(v=>v!==null&&(v+step>max||v+step<=0)))tip='Drockwäerter iwwerpréiwen. Kee weidere Schrëtt an déi Richtung maachen. Kuck um FOX-Setupblat no.'
+else tip+=' FOX-Testschrëtt · '+(ch?'MAIN ':'EVOL ')+(step>0?'+':'')+step+' psi. Virum Astellen d’Front entlaaschten. Ëmmer EVOL viru MAIN, ni iwwer '+max+' psi fir dës Kummer.'
+}
+$('advice').textContent=tip
+}
+fox.oninput=()=>{evaluateFox();try{localStorage.setItem(keyFox,JSON.stringify(fields.map(f=>f.value)));oldStatus.textContent='Lokal am Browser gespäichert.'}catch{oldStatus.textContent='Späicheren net méiglech.'}}
+evaluateFox()
+}
 </script></html>
 
