@@ -63,19 +63,10 @@
 <div class="millgrid"><label><span id="opLabel"></span><input id="opDia" inputmode="decimal" placeholder="z. B. 10"></label>
 <label>Material<select id="opMat"><option value="inox">Inox · mëttel Festegkeet</option><option value="steel">Eisen · mëlle Baustol</option><option value="alu">Aluminium · mëll</option><option value="plastic">Plastik · ongefëllt</option><option value="wood">Holz · Hartholz</option></select></label></div>
 <div class="millgrid" id="opMill"><label>Zännzuel z<select id="opZ"><option>2</option><option>3</option><option>4</option></select></label><label>Veraarbechtung<select id="opCut"><option value="rough">Schruppen</option><option value="finish">Schlichten</option></select></label></div>
+<canvas id="opPicture" role="img" width="1200" height="380" style="width:100%;display:block;border-radius:10px;margin:12px auto;max-width:760px"></canvas>
 <small id="opHelp"></small>
 <div class="answer" aria-live="polite"><div class="millgrid"><div><b>DRÉIZUEL</b><output id="opResult"></output></div><div id="feedWrap"><b>VIRSCHUB</b><output id="opFeed"></output></div></div><small id="opCalc"></small></div>
-<div class="millgrid"><label>Schnëttvitess vᶜ (m/min)<input id="opSpeed" inputmode="decimal"></label><label id="chipWrap">Virschub pro Zant fᶻ (mm/Zant)<input id="opFz" inputmode="decimal"></label></div>
-<small id="opProfile"></small><button class="noPrint" style="margin:12px 0" id="opReset">Richtwäerter benotzen</button>
-<h2>Stufe vun der Fräsbänk</h2>
-<label>Disponibel Dréizuelen (U/min, fakultativ)<input id="opSteps" placeholder="z. B. 250 400 630 800 1000 1250"></label>
-<small>Trenn d’Stufe mat Espacen oder Semikolonen. De Rechner wielt déi héchst Stuf bis zur theoreetescher Dréizuel.</small>
-<output id="opGear"></output><p id="opActual"></p>
-<small>Kontrolléier d’Donnéeë vum Hiersteller fir däi Material, d’Geschier an d’Opnam. Respektéier d’Maschinnegrenzen.</small>
-</article><details><summary>Formelen, Richtwäerter a Quellen</summary>
-<p>n = 1 000 × vᶜ / (π × D) · vᶠ = n × z × fᶻ</p>
-<p>Bueren · <a href="https://www.thurmer.com/drill-faq/">Thürmer Tools</a>. Fir Hartholz benotze mir d’Dréizuelstabelle vu <a href="https://images.finewoodworking.com/app/uploads/2020/01/22111726/drill-bit-speed-chart.pdf">WOOD Magazine</a> fir Spiralbuerer. Tëscht zwou Gréisste gëllt déi méi niddreg Dréizuel.</p>
-<p>Fräsen · vᶜ aus de Beräicher vum <a href="https://manuals.chudov.com/Milling/Speed_and_Feed_-_HSS_End_Mills.pdf">Melin HSS-Katalog</a>. fᶻ ass e Basiswäert no <a href="https://crm.obergverktoy.no/sites/default/files/Kapittel%2013%20-%20HSS%20milling%20cutters.pdf#page=33">WNT HSS, S. 33</a> fir onbeschichte Schaftfräser, säitlech mat aₑ = 0,25 × D an aₚ = 1,5 × D. Zwëschewäerter si linear interpoléiert. De material- a geschierspezifesche Korrekturfaktor ass net agerechent. Gëff de korrigéierte Wäert vun dengem Hiersteller bei fᶻ an.</p></details><small id="opSave"></small></main>
+</article></main>
 <main id="start">
 <div class="hero"><small>LE TOUQUET · 2024</small><img src="touquet.jpg" alt="Quad am Sand beim Touquet 2024"><b>SUZUKI &nbsp; / &nbsp; LT-R 450</b><h1>Medernach<br><em>Quad Racing</em></h1><strong style="color:white;font-style:italic">Testprotokoller &amp; Astellungen</strong></div>
 <div id="tiles"></div>
@@ -425,49 +416,89 @@ let i=feedTable.findIndex(a=>a[0]>=d),b=feedTable[i],a=feedTable[i-1]||b,j=r?2:1
 return (b[0]===d?b[j]:a[j]+(b[j]-a[j])*(d-a[0])/(b[0]-a[0]))/1000
 }
 let st={mode:'drill',steps:'',drill:{},mill:{}}
-try{let v=JSON.parse(localStorage.getItem(key)||'null'),old=JSON.parse(localStorage.getItem('mqr-workshop-1')||'null');if(v?.drill&&v?.mill)st=v;else if(old?.drill&&old?.mill){st.steps=old.steps;for(let m of ['drill','mill'])st[m].d=old[m].d}}catch{}
+try{let v=JSON.parse(localStorage.getItem('mqr-workshop-3')||localStorage.getItem(key)||'null'),old=JSON.parse(localStorage.getItem('mqr-workshop-1')||'null');if(v?.drill&&v?.mill)st=v;else if(old?.drill&&old?.mill){st.steps=old.steps;for(let m of ['drill','mill'])st[m].d=old[m].d}}catch{}
 const val=id=>$(id).value,put=(id,t)=>$(id).textContent=t
+const canvas=$('opPicture'),ctx=canvas.getContext('2d'),tau=Math.PI*2
+let radius=25,spin=0,frame=0
+function animateTool(mill,d,z){
+cancelAnimationFrame(frame)
+const valid=d>0&&Number.isFinite(d),teeth=mill?z:2,target=valid?9+49*d/(d+16):25,initial=radius,phase=spin,start=performance.now(),quiet=matchMedia('(prefers-reduced-motion: reduce)').matches
+canvas.setAttribute('aria-label',(mill?'HSS-Fräser mat '+z+' Zänn':'Spiralbuerer')+(valid?' · Ø '+fmt(d,4)+' mm':' · Beispill'))
+function draw(now){
+const t=quiet?1:Math.min(1,(now-start)/1800),r=radius=initial+(target-initial)*(1-Math.pow(1-Math.min(1,t*3),3))
+spin=phase+(quiet?0:tau*(2*t-t*t))
+ctx.setTransform(2,0,0,2,0,0)
+const c=ctx,cy=91,end=mill?380:380-r*.6
+c.fillStyle='#0c1524';c.fillRect(0,0,600,190)
+function path(points,col,width=1){c.beginPath();for(let [x,y] of points)c.lineTo(x,y);c.lineWidth=width;c.strokeStyle=col;c.stroke()}
+for(let i=0;i<600;i+=20)path([[i,0],[i,190]],'#192637')
+for(let i=10;i<190;i+=20)path([[0,i],[600,i]],'#192637')
+const steel=c.createLinearGradient(0,cy-r,0,cy+r)
+;['#536477','#cedce7','#f7fcff','#92a9ba','#43576e','#263448','#8297a9'].forEach((col,i)=>steel.addColorStop(i/6,col))
+c.fillStyle=steel;c.beginPath();c.moveTo(28,cy-r*.84);c.lineTo(34,cy-r);c.lineTo(end,cy-r);c.lineTo(380,cy);c.lineTo(end,cy+r);c.lineTo(34,cy+r);c.lineTo(28,cy+r*.84);c.closePath();c.fill()
+c.save();c.clip()
+let begin=mill?188:127
+for(let k=0;k<teeth;k++){
+for(let j=0;j<20;j++){
+let points=[],a=spin+k*tau/teeth+j*.66*tau/(20*teeth)
+for(let x=begin;x<=382;x+=1.5){
+let angle=a+(x-end)*.58/r
+if(Math.cos(angle)<0){if(points.length)path(points,col(j),r*4.8/(20*teeth)+1);points=[];continue}
+points.push([x,cy+r*Math.sin(angle)*Math.min(1,(x-begin)/(r*.6))])
+}
+if(points.length)path(points,col(j),r*4.8/(20*teeth)+1)
+}}
+function col(j){if(j===19)return '#eefaff';let v=Math.round(23+115*Math.pow(Math.abs(j-7)/12,1.55));return 'rgb('+v+','+(v+13)+','+(v+26)+')'}
+if(!mill){path([[end,cy-r],[380,cy],[end,cy+r]],'#edf7ff',3);path([[end,cy-r],[end+3,cy],[end,cy+r]],'#3c4b60',2)}
+c.restore()
+let accent='#ffe328'
+path([[35,cy-r],[14,cy-r],[14,cy+r],[35,cy+r]],accent,1.5)
+path([[415,22],[415,163]],'#45536a')
+c.save();c.translate(506,91);c.rotate(spin)
+let f=r*1.05
+c.fillStyle='#788b9f';c.beginPath();c.arc(0,0,f*.49,0,tau);c.fill()
+for(let k=0;k<teeth;k++){
+c.rotate(tau/teeth)
+c.beginPath();c.moveTo(0,0);c.lineTo(f,0);c.arc(0,0,f,0,tau*.42/teeth);c.quadraticCurveTo(f*.22,f*.22,0,0);c.fillStyle='#d5e0eb';c.fill()
+path([[0,0],[f,0]],accent,3)
+}
+c.restore()
+c.font='bold 19px system-ui';c.fillStyle=accent;c.fillText(valid?'Ø '+fmt(d,4)+' mm':'Ø — mm',28,25)
+c.textAlign='center';c.fillText(mill?z+' Zänn':'2 Schneiden',506,178);c.textAlign='left'
+c.font='16px system-ui';c.fillStyle='#c1cfdf';c.fillText(mill?'HSS · Schaftfräser':'Spiralbuerer',28,178)
+if(t<1)frame=requestAnimationFrame(draw)
+}
+draw(start)
+}
 function calc(){
 let mill=st.mode==='mill',m=val('opMat'),d=num(val('opDia')),rough=val('opCut')==='rough',z=+val('opZ'),wood=!mill&&m==='wood'
 let woodRPM=d>=1.5875&&d<=25.4?(d<=4.7625?3000:d<=9.525?1500:d<=15.875?750:500):0
 let base=mill?{steel:25,inox:15,alu:65,plastic:65,wood:65}[m]:wood?woodRPM*Math.PI*d/1000:{steel:25,inox:10,alu:60,plastic:30}[m]
-let f=chip(d,rough),v=val('opSpeed')?num(val('opSpeed')):base,fz=val('opFz')?num(val('opFz')):f
-$('opSpeed').placeholder=base?fmt(base,3):'Manuell'
-$('opFz').placeholder=f?fmt(f,5):'Manuell'
-put('opHelp',mill?'HSS-Schaftfräser · Säitlecht Fräsen. Schruppen a Schlichten änneren de Virschub pro Zant. Fir voll Nuten eegent sech dës Tabell net.':wood?'Hartholz · Spiralbuerer vun 1,59 bis 25,4 mm.':m==='inox'?'Inox · HSS-E Spiralbuerer mat Kobalt.':'HSS-Spiralbuerer · D’Schnëttvitess gëtt automatesch gewielt.')
-put('opProfile','Eidel Felder benotzen d’Richtwäerter. Du kanns se iwwerschreiwen.'+(mill?' Basis fᶻ ouni Materialkorrektur · '+(rough?'4':'2')+'–40 mm.':''))
-for(let id of ['opGear','opActual','opCalc'])put(id,'')
-put('opResult','–');put('opFeed','–')
+let fz=chip(d,rough)
+animateTool(mill,d,z)
+put('opHelp',mill?'HSS · Säitlecht Fräsen · Basiswäerter ouni Materialkorrektur.':wood?'Hartholz · Spiralbuerer Ø 1,59–25,4 mm.':m==='inox'?'HSS-E · Spiralbuerer mat Kobalt.':'HSS · Spiralbuerer.')
+put('opResult','–');put('opFeed','–');put('opCalc','')
 if(!(d>0&&Number.isFinite(d)))return put('opCalc','Gëff e positiven Duerchmiesser a mm an.')
-if(!(v>0&&Number.isFinite(v)))return put('opCalc','Gëff eng gülteg Schnëttvitess vum Hiersteller an.')
-let n=wood&&!val('opSpeed')?woodRPM:1000*v/(Math.PI*d)
-if(!(n>=0.01&&n<1e10))return put('opCalc','Kontrolléier d’Moossen an d’Eenheeten.')
-let valid=fz>0&&Number.isFinite(n*z*fz)&&n*z*fz<1e10
+if(!base)return put('opCalc','Fir dës Gréisst gëtt et kee Richtwäert.')
+let n=wood?woodRPM:1000*base/(Math.PI*d)
+if(!(n>=0.01&&n<1e10))return put('opCalc','Kontrolléier den Duerchmiesser.')
 put('opResult',fmt(n)+' U/min')
-if(mill&&valid)put('opFeed',fmt(n*z*fz)+' mm/min')
-put('opCalc','Ø '+fmt(d,4)+' mm · '+fmt(v,3)+' m/min'+(mill?(valid?' · '+z+' Zänn × '+fmt(fz,5)+' mm/Zant':' · Gëff fᶻ vum Hiersteller an.'):''))
-let raw=val('opSteps').trim();if(!raw)return
-let steps=raw.split(/[;\s]+/).filter(Boolean).map(num)
-if(!steps.length||steps.some(x=>!Number.isFinite(x)||x<=0))return put('opActual','Kontrolléier d’Dréizuelstufen.')
-let rpm=steps.filter(x=>x<=n).sort((a,b)=>b-a)[0]
-if(!rpm)return put('opActual','All Stufe leien iwwer der berechenter Dréizuel.')
-put('opGear',fmt(rpm)+' U/min'+(mill&&valid?' · '+fmt(rpm*z*fz)+' mm/min':''))
-put('opActual','Effektiv Schnëttvitess bei dëser Stuf · '+fmt(Math.PI*d*rpm/1000)+' m/min')
+if(mill&&fz)put('opFeed',fmt(n*z*fz)+' mm/min')
+put('opCalc',mill&&!fz?'Virschub disponibel fir Ø '+(rough?'4':'2')+'–40 mm.':'Richtwäerter · Kontrolléier d’Grenze vum Geschier an der Maschinn.')
 }
 function save(){
-st[st.mode]={d:val('opDia'),m:val('opMat'),z:val('opZ'),c:val('opCut'),v:val('opSpeed'),f:val('opFz')};st.steps=val('opSteps');calc()
-try{localStorage.setItem(key,JSON.stringify(st));put('opSave','Lokal am Browser gespäichert.')}catch{put('opSave','Späicheren net méiglech.')}
+st[st.mode]={d:val('opDia'),m:val('opMat'),z:val('opZ'),c:val('opCut')};calc()
+try{localStorage.setItem('mqr-workshop-3',JSON.stringify(st))}catch{}
 }
 function showMode(mode){
 st.mode=mode;let a=st[mode],mill=mode==='mill'
 for(let m of ['drill','mill'])$(m+'Mode').setAttribute('aria-pressed',String(m===mode))
-for(let id of ['opMill','feedWrap','chipWrap'])$(id).hidden=!mill
+for(let id of ['opMill','feedWrap'])$(id).hidden=!mill
 put('opLabel',mill?'Fräsduerchmiesser D (mm)':'Buererduerchmiesser D (mm)')
-$('opDia').value=a.d||'';$('opMat').value=a.m||'steel';$('opZ').value=a.z||'2';$('opCut').value=a.c||'rough';$('opSpeed').value=a.v||'';$('opFz').value=a.f||'';$('opSteps').value=st.steps;calc()
+$('opDia').value=a.d||'';$('opMat').value=a.m||'steel';$('opZ').value=a.z||'2';$('opCut').value=a.c||'rough';calc()
 }
 for(let m of ['drill','mill'])$(m+'Mode').onclick=()=>{showMode(m);save()}
-$('opReset').onclick=()=>{$('opSpeed').value=$('opFz').value='';save()}
-$('atelier').oninput=e=>{if(['opMat','opCut','opDia'].includes(e.target.id))$('opFz').value='';if(e.target.id==='opMat')$('opSpeed').value='';save()}
+$('atelier').oninput=save
 showMode(st.mode)
 }
 </script></html>
