@@ -46,6 +46,56 @@
 <small>Deng Donnéeë bleiwen an dësem Browser. Fir eng Kopie kanns du all Test als PDF späicheren.</small>
 </main>
 <a id="back" href="#start" hidden>← Zréck op d’Startsäit</a>
+<style>
+#susp .choices,#elka .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+#susp .choices a{color:white;background:linear-gradient(130deg,#1d273d,#111620);border-top:5px solid #3475ff;padding:22px;text-decoration:none}
+#susp .choices a:last-child,#elka article{border-top:4px solid #f1434c}
+#susp .choices a:hover{background:#263757}
+#susp h2{margin-top:16px;font-style:italic}#susp img{width:100%;height:220px;object-fit:contain;background:#fff;border-radius:6px}
+#susp a:last-child img{object-fit:cover;object-position:50% 40%}
+#elka a,#elka b,#susp b{color:#ffe328}
+#elka h2{margin-top:8px}#elka label{display:block;min-width:0}
+#elka :is(input,select,textarea){border:1px solid #485872;background:#10151c;color:white;font:inherit;width:100%;min-width:0;display:block;padding:11px;margin-top:6px;border-radius:6px}
+#elka .reading{display:block;padding:14px;background:#111a2b;border-left:4px solid #ffe328;line-height:1.55;margin-top:14px;white-space:pre-line}
+#elka figure{margin:0}#elka img{display:block;width:100%;max-height:300px;object-fit:contain;background:#0d1219;border-radius:8px}
+#elka figcaption{font-size:14px;margin-top:7px;line-height:1.5}
+#elka .photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#elka .photos img{height:225px}#elka p{color:#d1dae4}#elka [role=status]{display:block;margin:10px 0}
+#elka .printOnly{display:none}
+@media(max-width:620px){#susp .choices,#elka .photos{grid-template-columns:1fr}#susp img{height:150px}#elka .duo{gap:10px}#elka article{padding:12px}#elka .photos figure{display:grid;grid-template-columns:38% auto;gap:12px;align-items:center}#elka .photos img{height:auto}#elka .photos figcaption{margin:0}}
+@media print{#elka .guide,#elka .photos,#elka .noPrint,#elka textarea,#elka [role=status]{display:none}#elka .printOnly{display:block;white-space:pre-wrap;overflow-wrap:anywhere}#elka *{color:black!important;background:white!important}#elka article{padding:7px;margin:6px 0;border-top:1px solid}#elka .duo{margin:4px 0;gap:5px}#elka :is(input,select,.reading){padding:3px;margin:2px 0}#elka h2{font-size:16px;margin:4px 0}}
+</style>
+<main id="susp" hidden>
+<b>MEDERNACH QUAD RACING · SUZUKI LT-R 450</b><h1>Fuerwierk</h1>
+<div class="choices"><a href="#fox"><img alt="FOX FLOAT X EVOL" id="foxPreview"><h2>01 · FOX X EVOL</h2><p>EVOL a MAIN, Federkennlinnen, Buedemfräiheet a Fuergefill.</p><b>FOX opmaachen →</b></a>
+<a href="#elka"><img src="elka/el23.jpg" alt="ELKA Stage 5 mat rouder a schwaarzer Stellschrauf"><h2>02 · ELKA Stage 5 Suspension</h2><p>Fiedervirspannung, Héicht A/B, Low Speed, High Speed a Rebound.</p><b>ELKA opmaachen →</b></a></div>
+<small>Fir all System bleift de leschten Test separat an dësem Browser gespäichert.</small></main>
+<main id="elka" hidden>
+<header><div><b>MEDERNACH QUAD RACING · LT-R 450</b><h1>ELKA Stage 5</h1></div><button class="noPrint" onclick="window.print()">Drécken / PDF</button></header>
+<article><b>01 / TEST</b><div class="duo"><label>Testdatum<input type="date" id="elDate"></label><label>Streck<input id="elTrack"></label></div>
+<label>Asaz a Felg hannen (Zoll)<select id="elMode"><option value="mx">Quadcross · 8″</option><option value="end">Endurance · 9″</option><option value="sand">Sand · 10″</option><option value="other">Aner Kombinatioun</option></select></label>
+<div class="duo"><label>Pneu vir (Ø an Zoll)<input inputmode="decimal" id="elTF"></label><label>Pneu hannen (Ø an Zoll)<input inputmode="decimal" id="elTR"></label></div>
+<small>D’Felg hannen an de baussenzegen Duerchmiesser vum Pneu sinn zwou verschidde Moossen.</small></article>
+<article><b>02 / BUEDEMFRÄIHEET</b><h2>Héicht mam Fuerer</h2>
+<p class="guide">Kontrolléier de Pneuendrock. Stell de Quad op eng flaach Plaz. Mat voller Ausrüstung e puer Mol afiederen, ouni ze bremsen. Sëtz dech an deng normal Fuerpositioun. Eng zweet Persoun moosst vertikal vum Buedem bis un d’Ënnersäit vum Kader, do wou de Motorschutz uschléisst.</p>
+<div class="duo guide"><figure><img src="elka/el19.jpg" alt="Miesspunkt A beim Motor"><figcaption>A · Vir um Kader ënner dem Motor.</figcaption></figure><figure><img src="elka/el24.jpg" alt="Miesspunkt B bei der Foussrast"><figcaption>B · Hanne bei der Foussrast, op der Héicht vun der Schweessnaht.</figcaption></figure></div>
+<strong id="elTarget"></strong>
+<div class="duo"><label>A · Vir (mm)<input id="elA" inputmode="decimal"></label><label>B · Hannen (mm)<input id="elB" inputmode="decimal"></label></div>
+<output class="reading" id="elDiff"></output>
+<small>PSR-By Rapport · Zil fir d’Differenz A − B ass +10 mm. D’Beispiller op de Fotoe weisen d’Miessmethod. D’Richtwäerter si generell fir den Asaz aus der Fiche.</small></article>
+<article><b>03 / FIEDERVIRSPANNUNG</b><h2>Preload</h2>
+<div class="duo guide"><img src="elka/el17.jpg" alt="Roude Virspannrank mat Inbusschrauf"><div><p>Éier s du de roude Rank dréins, léis seng Inbusschrauf. Vun uewen am Auerzäresënn dréien erhéicht d’Virspannung an hieft de Quad. An déi aner Richtung geet en erof.</p><p><strong>No der Astellung d’Inbusschrauwen erëm festzéien.</strong> Mooss A a B nach eng Kéier mam Fuerer.</p></div></div>
+<div class="duo"><label>Vir · Ännerung an Ëmdréiungen<input id="elPF" placeholder="z. B. +½"></label><label>Hannen · Ännerung an Ëmdréiungen<input id="elPR" placeholder="z. B. −½"></label></div></article>
+<article><b>04 / DÄMPFUNG</b><h2>Compression a Rebound</h2>
+<p class="guide">Low Speed an High Speed beschreiwen, wéi séier den Dämpfer afiedert. Déi rout a schwaarz Riedercher um Behälter bremsen d’Afiederen. Am Auerzäresënn gëtt d’Dämpfung méi staark, géint den Auerzäresënn méi schwaach.</p>
+<div class="photos"><figure><img src="elka/el23.jpg" alt="Rout Riedchen uewen, schwaarzt drënner"><figcaption><strong>Rout uewen · LSC</strong><br>Lues Afiederen, z. B. beim Bremsen an an de Kéieren.</figcaption></figure>
+<figure><img src="elka/el23.jpg" alt="Schwaarze Versteller ënner dem rouden" style="object-fit:cover;object-position:50% 35%"><figcaption><strong>Schwaarz drënner · HSC</strong><br>Séier Afiederen, z. B. bei haarde Stéiss oder Landungen.</figcaption></figure>
+<figure><img src="elka/el28.png" alt="Rebound-Schrauf ënnen iwwer dem Befestegungspunkt"><figcaption><strong>Ënnen · Rebound</strong><br>Am Auerzäresënn fiedert den Dämpfer méi lues aus, géint den Auerzäresënn méi séier.</figcaption></figure></div>
+<p>Klicks op vum liichten Uschlag aus. Vir gëllt ee Wäert fir béid Säiten. Benotz däi perséinlecht Setup als Ausgangspunkt.</p><div class="duo" id="elClicks"></div></article>
+<article><b>05 / FUERGEFILL</b><h2>Wat mierks du op der Streck?</h2><label>Fuergefill<select id="elFeel"></select></label><div class="reading" id="elTip"></div>
+<label>Ännerungen an Testresultat<textarea id="elNotes" rows="4"></textarea></label><div id="elPrint" class="printOnly"></div><small role="status" id="elStatus"></small></article>
+<small class="noPrint">Fotoen a Richtwäerter · PSR-By Rapport, Fiche SET UP ELKA, S. 1–3. <a href="https://www.elkasuspension.com/sports-racing-atv/stage-5/" target="_blank" rel="noopener">ELKA Stage 5 beim Hiersteller ↗</a></small>
+</main>
 <main id="fuerwierk" hidden></main><main id="motor" hidden></main>
 <main id="auspuff" hidden>
 <header><div><b>SUZUKI LT-R 450 &nbsp; / &nbsp; 2-METER-MAX</b><h1>Auspufftest</h1></div><nav><button onclick="print()">Drécken</button><button id="csv">CSV eroflueden ↓</button></nav></header><p style="max-width:65ch;margin:0">Mat dëser Applikatioun kanns du dB-Killere mat virdru festgeluechten Dimensiounen testen an déi gemoossen dB-Wäerter festhalen. Duerno kanns du d’Resultater iwwer „Drécken“ als PDF späicheren oder op Pabeier ausdrécken.</p>
@@ -118,7 +168,7 @@ show(models[7]);update()
 <script>
 const areas=[
 ['auspuff','Auspuff','Vergläich déi 8 Varianten a kontrolléier deng dB-Wäerter.','M17 66h24l12-12h87l12 10h26v12h-26l-12 10H53L41 76H17z M55 54v32m82-32v32M70 62h50m-50 7h33M88 54V42h17v12'],
-['fuerwierk','Fuerwierk','FOX FLOAT X EVOL · Loftdrock, Dämpfung a Fuergefill.','M93 27a7 7 0 1 0 14 0a7 7 0 1 0-14 0M93 113a7 7 0 1 0 14 0a7 7 0 1 0-14 0M100 34v9m0 53v10M80 43h40M80 96h40M90 43v53m20-53v53M78 52l44-6m-44 17 44-6m-44 17 44-6m-44 17 44-6M78 94l44-6'],
+['fuerwierk','Fuerwierk','FOX X EVOL oder ELKA Stage 5 · Wiel däi Fuerwierk.','M93 27a7 7 0 1 0 14 0a7 7 0 1 0-14 0M93 113a7 7 0 1 0 14 0a7 7 0 1 0-14 0M100 34v9m0 53v10M80 43h40M80 96h40M90 43v53m20-53v53M78 52l44-6m-44 17 44-6m-44 17 44-6m-44 17 44-6M78 94l44-6'],
 ['motor','Motor','Dokumentéier d’Motorastellungen an d’Resultater vum Test.','M70 28h60v46l-12 8H82l-12-8zM70 37h60M70 45h60M92 82v20l-5 8a14 14 0 1 0 26 0l-5-8V82M92 63a8 8 0 1 0 16 0a8 8 0 1 0-16 0M95 116a5 5 0 1 0 10 0a5 5 0 1 0-10 0']
 ]
 for(const [i,[id,name,desc,path]] of areas.entries()){
@@ -132,7 +182,9 @@ try{let vals=JSON.parse(localStorage.getItem(storageKey)||'[]');fields.forEach((
 page.oninput=()=>{try{localStorage.setItem(storageKey,JSON.stringify(fields.map(f=>f.value)));status.textContent='Lokal an dësem Browser gespäichert.'}catch{status.textContent='Späicheren net méiglech. Maach eng PDF-Kopie.'}}
 }
 function route(){
-let current=areas.find(a=>a[0]===location.hash.slice(1)),target=current?current[0]:'start'
+let hash=location.hash.slice(1),sub=hash==='fox'||hash==='elka'
+let current=sub?[hash,hash==='fox'?'FOX X EVOL':'ELKA Stage 5']:areas.find(a=>a[0]===hash),target=hash==='fuerwierk'?'susp':hash==='fox'?'fuerwierk':current?current[0]:'start'
+$('back').href=sub?'#fuerwierk':'#start';$('back').textContent=sub?'← Zréck op d’Fuerwierk':'← Zréck op d’Startsäit'
 for(let page of document.querySelectorAll('main'))page.hidden=page.id!==target
 $('back').hidden=!current
 document.title='LT-R 450 · '+(current?current[1]:'Medernach Quad Racing')
@@ -280,6 +332,45 @@ $('advice').textContent=tip
 }
 fox.oninput=e=>{if([$('series'),$('metric')].includes(e.target))return;if([fields[9],fields[11]].includes(e.target))$('series').value='live';evaluateFox();try{let prev=JSON.parse(localStorage.getItem(keyFox)||'[]'),next=fields.map(f=>f.value);for(let i of [9,11])if(!next[i]&&prev[i]&&prev[i+1]&&prev[i]!==prev[i+1]){next[i]=prev[i];next[i+1]=prev[i+1]}localStorage.setItem(keyFox,JSON.stringify(next));oldStatus.textContent='Lokal am Browser gespäichert.'}catch{oldStatus.textContent='Späicheren net méiglech.'}}
 evaluateFox()
+}
+</script><script>
+{
+$('foxPreview').src=$('fuerwierk').querySelector('svg image').getAttribute('href')
+const ek=$('elka'),storeKey='ltr450-elka-stage5-v1',profiles={mx:[190,180],end:[210,200],sand:[260,250]}
+const advice=[
+['Wiel däi Fuergefill','Kontrolléier fir d’éischt d’Héichten. Änner pro Test just eng Astellung an notéier den Effekt.'],
+['Passt gutt','Hal d’Wäerter als Referenz fest. Späicher de Protokoll als PDF virum nächsten Test.'],
+['Front daucht beim Bremsen ze déif an','LSC vir · Méi Dämpfung testen. Dat rout Riedchen um Behälter am Auerzäresënn dréien.'],
+['Hanne geet de Quad beim Beschleunegen ze déif','LSC hannen · Méi Dämpfung um roude Riedchen testen.'],
+['Ze haart op laange Wellen','LSC · Wann den Dämpfer lues afiedert, manner Dämpfung um roude Riedchen testen.'],
+['Schléit bei Landungen duerch','HSC · Kontrolléier d’Virspannung an d’Héicht. Wann déi passen, méi Dämpfung um schwaarze Riedchen testen.'],
+['Ze haart bei kuerzen, schaarfe Stéiss','HSC · Wann et direkt beim éischte Stouss ze haart ass, manner Dämpfung um schwaarze Riedchen testen.'],
+['Wippt no oder schléit zeréck','Rebound · Méi Zuchdämpfung testen. Um ënneschte Versteller am Auerzäresënn dréinen, fir datt de Quad méi lues ausfiedert.'],
+['Gëtt no e puer Bockelen ëmmer méi haart','Rebound · Wann de Quad virum nächste Bockel net ganz ausfiedert, manner Zuchdämpfung testen. Den ënneschte Versteller géint den Auerzäresënn dréinen.']]
+for(const [i,t] of advice.entries())$('elFeel').add(new Option(t[0],i))
+for(let type of ['LSC','HSC','Rebound'])for(let side of ['vir','hannen']){
+let label=document.createElement('label'),input=document.createElement('input')
+input.id='el'+type+side;input.inputMode='numeric';label.textContent=type+' '+side;label.append(input);$('elClicks').append(label)
+}
+let controls=[...ek.querySelectorAll('input,select,textarea')]
+try{let state=JSON.parse(localStorage.getItem(storeKey)||'{}');for(let f of controls)if(typeof state[f.id]==='string')f.value=state[f.id]}catch{$('elStatus').textContent='Lokal Späicheren ass net disponibel.'}
+function assess(mode,a,b){
+let pair=profiles[mode],signed=v=>(v>0?'+':'')+Number(v.toFixed(2))+' mm'
+if(!a||!b)return 'Gëff A a B a Millimeter an.'
+if(![a,b].every(v=>/^\d+([.,]\d{1,2})?$/.test(v)&&Number(v.replace(',','.'))>0))return 'Kontrolléier A a B. Benotz positiv Zuelen a Millimeter.'
+a=Number(a.replace(',','.'));b=Number(b.replace(',','.'))
+let diff=Number((a-b).toFixed(2))
+return 'A − B = '+signed(diff)+(diff===10?' · Differenz passt':' · Ofwäichung vum Zil '+signed(diff-10))+(pair?'\nOfwäichung vun der Fiche · A '+signed(a-pair[0])+' / B '+signed(b-pair[1]):'')
+}
+function refreshElka(){
+let mode=$('elMode').value,pair=profiles[mode]
+$('elTarget').textContent=pair?'PSR · A '+pair[0]+' mm / B '+pair[1]+' mm':'Eege Kombinatioun · nëmmen d’Differenz vergläichen'
+$('elDiff').textContent=assess(mode,$('elA').value.trim(),$('elB').value.trim())
+$('elTip').textContent=(advice[$('elFeel').value]||advice[0])[1]
+$('elPrint').textContent=$('elNotes').value
+}
+ek.oninput=()=>{refreshElka();try{localStorage.setItem(storeKey,JSON.stringify(Object.fromEntries(controls.map(f=>[f.id,f.value]))));$('elStatus').textContent='ELKA · Lokal am Browser gespäichert.'}catch{$('elStatus').textContent='Späicheren net méiglech. Maach eng PDF-Kopie.'}}
+refreshElka()
 }
 </script></html>
 
