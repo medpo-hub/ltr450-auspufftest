@@ -59,14 +59,23 @@
 <main id="atelier" hidden>
 <header><div><b>10 / ATELIER · FRÄSBÄNK</b><h1>Dréizuelrechner</h1></div><button class="noPrint" onclick="window.print()">Drécken / PDF</button></header>
 <style>#atelier .ops{display:flex;gap:8px;margin-bottom:16px}#atelier .ops button{flex:1}#atelier [aria-pressed=true]{background:#ffe328;color:#10151c}#atelier a{color:#bcd8ff}#atelier output{font-size:clamp(20px,3vw,32px)}#atelier summary{cursor:pointer}#atelier .millgrid>*{min-width:0}#atelier input::placeholder{color:#9eafbf}#atelier .answer small{color:white}</style>
-<article><div class="ops"><button id="drillMode">01 · Bueren</button><button id="millMode">02 · Fräsen</button></div>
+<article><div class="ops"><button id="drillMode">01 · Bueren</button><button id="millMode">02 · Fräsen</button><button id="tapMode" aria-pressed="false">03 · Gewindebohren</button></div>
+<style>#atelier .ops{flex-wrap:wrap}#atelier .ops button{flex:1 1 155px}#tapPane{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:center}#tapPane label{display:block;margin-bottom:12px}#tapPane svg{width:100%;border-radius:12px}#tapPane .answer{margin:12px 0}#tapPane small{display:block;line-height:1.55}@media(max-width:620px){#tapPane{grid-template-columns:1fr}}</style>
+<div id="tapPane" hidden><div>
+<label>Gewënn<select id="tapSize"></select></label>
+<label>Steigung P (mm)<select id="tapPitch"></select></label>
+<div class="answer" aria-live="polite"><b>KÄRBUERUNG</b><output id="tapHole"></output><small id="tapSpec"></small></div>
+<small>Fir geschnidde bannenzeg Gewënner. Fir Gewënnformer gëllen aner Duerchmiesser.</small>
+<small>Tabellen · <a href="https://voelkel.com/de/produktinfos/anwendungshinweise/kernloch-tabelle" target="_blank" rel="noopener">VÖLKEL</a> · <a href="https://www.gewindebohrer.de/en/service/technische-daten/tap-drill-sizes" target="_blank" rel="noopener">DIN 13</a></small></div>
+<svg id="tapView" viewBox="0 0 360 295" role="img"></svg></div>
+<div id="classicPane">
 <div class="millgrid"><label><span id="opLabel"></span><input id="opDia" inputmode="decimal" placeholder="z. B. 10"></label>
 <label>Material<select id="opMat"><option value="inox">Inox · mëttel Festegkeet</option><option value="steel">Eisen · mëlle Baustol</option><option value="alu">Aluminium · mëll</option><option value="plastic">Plastik · ongefëllt</option><option value="wood">Holz · Hartholz</option></select></label></div>
 <div class="millgrid" id="opMill"><label>Zännzuel z<select id="opZ"><option>2</option><option>3</option><option>4</option></select></label><label>Veraarbechtung<select id="opCut"><option value="rough">Schruppen</option><option value="finish">Schlichten</option></select></label></div>
 <canvas id="opPicture" role="img" width="1200" height="380" style="width:100%;display:block;border-radius:10px;margin:12px auto;max-width:760px"></canvas>
 <small id="opHelp"></small>
 <div class="answer" aria-live="polite"><div class="millgrid"><div><b>DRÉIZUEL</b><output id="opResult"></output></div><div id="feedWrap"><b>VIRSCHUB</b><output id="opFeed"></output></div></div><small id="opCalc"></small></div>
-</article></main>
+</div></article></main>
 <main id="start">
 <div class="hero"><small>LE TOUQUET · 2024</small><img src="touquet.jpg" alt="Quad am Sand beim Touquet 2024"><b>SUZUKI &nbsp; / &nbsp; LT-R 450</b><h1>Medernach<br><em>Quad Racing</em></h1><strong style="color:white;font-style:italic">Testprotokoller &amp; Astellungen</strong></div>
 <div id="tiles"></div>
@@ -490,7 +499,39 @@ function save(){
 st[st.mode]={d:val('opDia'),m:val('opMat'),z:val('opZ'),c:val('opCut')};calc()
 try{localStorage.setItem('mqr-workshop-3',JSON.stringify(st))}catch{}
 }
+const threads={"1":{"0.25":0.75},"2":{"0.4":1.6},"3":{"0.35":2.65,"0.5":2.5},"4":{"0.35":3.65,"0.5":3.5,"0.7":3.3},"5":{"0.5":4.5,"0.8":4.2},"6":{"1":5,"0.5":5.5,"0.75":5.2},"7":{"1":6,"0.75":6.2},"8":{"1":7,"0.5":7.5,"0.75":7.2,"1.25":6.8},"9":{"1":8,"1.25":7.8},"10":{"1":9,"0.5":9.5,"0.75":9.2,"1.25":8.8,"1.5":8.5},"11":{"1":10,"1.5":9.5},"12":{"1":11,"0.75":11.25,"1.25":10.8,"1.5":10.5,"1.75":10.2},"13":{"1":12,"1.5":11.5,"1.75":11.2},"14":{"1":13,"2":12,"1.25":12.8,"1.5":12.5},"15":{"1":14,"2":13,"1.5":13.5},"16":{"1":15,"2":14,"1.5":14.5},"18":{"1":17,"2":16,"1.5":16.5,"2.5":15.5},"20":{"1":19,"2":18,"1.5":18.5,"2.5":17.5},"22":{"1":21,"2":20,"1.5":20.5,"2.5":19.5},"24":{"1":23,"2":22,"3":21,"1.5":22.5},"25":{"1":24,"1.5":23.5},"26":{"1":25,"1.5":24.5},"27":{"1":26,"2":25,"3":24,"1.5":25.5},"28":{"2":26,"1.5":26.5},"30":{"1":29,"2":28,"1.5":28.5,"3.5":26.5},"32":{"1.5":30.5},"33":{"2":31,"1.5":31.5,"3.5":29.5},"35":{"1.5":33.5},"36":{"2":34,"3":33,"4":32,"1.5":34.5},"38":{"1.5":36.5},"39":{"2":37,"3":36,"4":35,"1.5":37.5},"40":{"2":38,"3":37,"1.5":38.5},"42":{"2":40,"3":39,"1.5":40.5,"4.5":37.5},"45":{"2":43,"3":42,"1.5":43.5,"4.5":40.5},"48":{"2":46,"3":45,"5":43,"1.5":46.5},"50":{"2":48,"3":47,"1.5":48.5},"3.5":{"0.35":3.15,"0.6":2.9},"1.1":{"0.25":0.85},"1.2":{"0.25":0.95},"1.4":{"0.3":1.1},"1.6":{"0.35":1.25},"1.8":{"0.35":1.45},"2.2":{"0.45":1.75},"2.5":{"0.45":2.05},"4.5":{"0.75":3.7}}
+const size=$('tapSize'),pitch=$('tapPitch'),view=$('tapView')
+for(const d of Object.keys(threads).sort((a,b)=>a-b))size.add(new Option('M'+fmt(+d),d))
+size.value='8'
+function drawTap(){
+const d=+size.value,p=+pitch.value,b=threads[d][p],spec='M'+fmt(d)+' × '+fmt(p),hole='Ø '+fmt(b)+' mm'
+put('tapHole',hole);put('tapSpec',spec);view.setAttribute('aria-label',spec+' · Kärbuerung '+hole)
+const r=32+6*Math.sqrt(d),h=r*b/d,step=6+7*Math.sqrt(p),depth=r-h+3
+let teeth=''
+for(let y=55;y+step<166;y+=step) teeth+='<path d="M'+(180-r)+' '+y+'l'+depth+' '+step*.45+'H'+(180+r-depth)+'l'+depth+' '+(-step*.45)+'" fill="none" stroke="#283749" stroke-width="2.6"/>'
+view.innerHTML='<defs><linearGradient id="tapSteel"><stop stop-color="#495765"/><stop offset=".32" stop-color="#fff"/><stop offset=".6" stop-color="#879aaa"/><stop offset=".92" stop-color="#dae5ee"/><stop offset="1" stop-color="#506275"/></linearGradient><clipPath id="tapClip"><rect x="'+(180-r)+'" y="52" width="'+2*r+'" height="114"/></clipPath></defs><rect width="360" height="295" fill="#101923"/><g fill="#e1eaf2" font-family="Arial" font-weight="bold"><text x="15" y="26">'+spec+'</text><text x="345" y="26" text-anchor="end" fill="#ffe328">P '+fmt(p)+' mm</text></g>'+
+'<path fill="#405368" stroke="#8095a9" d="M20 135H'+(180-h)+'V235H20Z M340 135H'+(180+h)+'V235H340Z"/>'+
+'<g id="tapBody" fill="url(#tapSteel)"><rect x="'+(180-r*.62)+'" y="-50" width="'+1.24*r+'" height="104"/><path d="M'+(180-r)+' 52h'+2*r+'v102l-12 12H'+(192-r)+'l-12 -12Z"/>'+teeth+'<g clip-path="url(#tapClip)"><g id="tapSlots">'+[-2,-1,0,1,2].map(i=>'<rect x="'+(180+i*r-r*.14)+'" y="52" width="'+r*.28+'" height="114" rx="6" fill="#152331" stroke="#8495a5"/>').join('')+'</g></g></g>'+
+'<path stroke="#ffe328" fill="none" stroke-width="2" d="M'+(180-h)+' 179v82m0 -10h'+2*h+'m0 10v-82M'+(180-h+7)+' 246l-7 5 7 5M'+(180+h-7)+' 246l7 5 -7 5"/><text x="180" y="282" fill="#ffe328" font-family="Arial" font-size="19" font-weight="bold" text-anchor="middle">'+hole+'</text>'
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&view.animate){
+$('tapBody').animate([{transform:'translateY(-42px)'},{transform:'translateY(0px)'}],1500)
+$('tapSlots').animate([{transform:'translateX('+(-r)+'px)'},{transform:'translateX(0px)'}],{duration:500,iterations:3})
+}
+}
+function setPitches(){
+pitch.replaceChildren()
+for(const p of Object.keys(threads[size.value]).sort((a,b)=>b-a))pitch.add(new Option(fmt(+p)+' mm',p))
+drawTap()
+}
+size.onchange=setPitches;pitch.onchange=drawTap;setPitches()
+function tapActive(active){
+$('classicPane').hidden=active;$('tapPane').hidden=!active
+$('tapMode').setAttribute('aria-pressed',String(active))
+if(active){for(const id of ['drillMode','millMode'])$(id).setAttribute('aria-pressed','false');drawTap()}
+}
+$('tapMode').onclick=()=>tapActive(true)
 function showMode(mode){
+tapActive(false)
 st.mode=mode;let a=st[mode],mill=mode==='mill'
 for(let m of ['drill','mill'])$(m+'Mode').setAttribute('aria-pressed',String(m===mode))
 for(let id of ['opMill','feedWrap'])$(id).hidden=!mill
@@ -498,7 +539,7 @@ put('opLabel',mill?'Fräsduerchmiesser D (mm)':'Buererduerchmiesser D (mm)')
 $('opDia').value=a.d||'';$('opMat').value=a.m||'steel';$('opZ').value=a.z||'2';$('opCut').value=a.c||'rough';calc()
 }
 for(let m of ['drill','mill'])$(m+'Mode').onclick=()=>{showMode(m);save()}
-$('atelier').oninput=save
+$('classicPane').oninput=save
 showMode(st.mode)
 }
 </script></html>
