@@ -84,8 +84,8 @@
 <label>Naht<select id="tigJoint"><option value="0">Stoussnaht</option><option value="1">Kehlnaht</option></select></label></div>
 <label>Gasdüs · bannenzegen Ø<select id="tigCup"></select></label></div>
 <svg id="tigArt" role="img" viewBox="0 0 400 302"></svg>
-<div class="answer" aria-live="polite"><div><b>STROUMSTÄERKT</b><output id="tigAmps"></output></div><div><b>AC / DC</b><output id="tigPol"></output></div><div><b>WOLFRAM · Ø</b><output id="tigW"></output></div><div><b>SCHUTZGAS</b><output id="tigGas"></output></div><div><b>GASDUERCHFLOSS</b><output id="tigFlow"></output></div><div><b>ZOSAZDROT · Ø</b><output id="tigRod"></output></div></div>
-<small id="tigInfo" aria-live="polite"></small><small>D’Automatik wielt d’Düs nom ugewisene Wolframduerchmiesser an der Grafik. Kontrolléier d’Gasofdeckung an d’Kompatibilitéit mam Brenner. <a target="_blank" rel="noopener" href="https://ch-delivery.lincolnelectric.com/api/public/content/4f4f2939fbe44115ab50586a1e54e78d?v=5de8cd89#page=95">Lincoln Electric · B.2</a> · Kontrolléier de Stroumberäich vum Geschier. <a target="_blank" rel="noopener" href="https://www.iso-oerlikon.ch/files/public/pdfs/downloads/WIG_TIG-2024.pdf?dwd=download#page=39">Oerlikon · S. 39</a> · <a target="_blank" rel="noopener" href="https://www.ckworldwide.com/asset/65779b64a92db/CKWW_Form_116_2023_Update_WEB.pdf#page=8">CK Worldwide · Düsen</a></small></div>
+<div class="answer" aria-live="polite"><div><b>STROUMSTÄERKT</b><output id="tigAmps"></output></div><div><b>AC / DC</b><output id="tigPol"></output></div><div><b>WOLFRAM · Ø</b><output id="tigW"></output><span style="display:inline-flex;align-items:center;gap:7px;margin-top:6px;font-weight:bold"><i id="tigSwatch" style="width:16px;height:16px;border:1px solid #9db4ce;border-radius:50%"></i><span id="tigType"></span></span></div><div><b>SCHUTZGAS</b><output id="tigGas"></output></div><div><b>GASDUERCHFLOSS</b><output id="tigFlow"></output></div><div><b>ZOSAZDROT · Ø</b><output id="tigRod"></output></div></div>
+<small id="tigInfo" aria-live="polite"></small><small><a href="https://www.ckworldwide.com/products/tungsten-specification" target="_blank" rel="noopener">Faarfcode vum Wolfram</a> · D’Markéierung ass um hënneschten Enn vun der Elektrod. D’Automatik wielt d’Düs nom ugewisene Wolframduerchmiesser an der Grafik. Kontrolléier d’Gasofdeckung an d’Kompatibilitéit mam Brenner. <a target="_blank" rel="noopener" href="https://ch-delivery.lincolnelectric.com/api/public/content/4f4f2939fbe44115ab50586a1e54e78d?v=5de8cd89#page=95">Lincoln Electric · B.2</a> · Kontrolléier de Stroumberäich vum Geschier. <a target="_blank" rel="noopener" href="https://www.iso-oerlikon.ch/files/public/pdfs/downloads/WIG_TIG-2024.pdf?dwd=download#page=39">Oerlikon · S. 39</a> · <a target="_blank" rel="noopener" href="https://www.ckworldwide.com/asset/65779b64a92db/CKWW_Form_116_2023_Update_WEB.pdf#page=8">CK Worldwide · Düsen</a></small></div>
 <div id="classicPane">
 <div class="millgrid"><label><span id="opLabel"></span><input id="opDia" inputmode="decimal" placeholder="z. B. 10"></label>
 <label>Material<select id="opMat"><option value="inox">Inox · mëttel Festegkeet</option><option value="steel">Eisen · mëlle Baustol</option><option value="alu">Aluminium · mëll</option><option value="plastic">Plastik · ongefëllt</option><option value="wood">Holz · Hartholz</option></select></label></div>
@@ -653,10 +653,19 @@ sel.value='auto'
 const n=sel.value==='auto'?recommended:+sel.value,w=row?.[1],gas='Argon',amps=row?row[3]+' A':'WPS',rod=row?.[2]
 put('tigAmps',amps);put('tigPol',ac?'AC':'DCEN · Elektrod −');put('tigGas',gas);put('tigFlow',row?fmt(row[0])+' L/min':'WPS');put('tigW',row?(g===2?'2,0–2,4':g===3?'2,5–3,2':fmt(w))+' mm':'WPS');put('tigRod',row?rod+' mm':'WPS')
 put('tigInfo',g+' mm · '+(j?'Kehlnaht':'Stoussnaht')+' · '+(row?'Allgemeng Richtwäerter ouni Ënnerscheed no Nahtform. '+(ac?'':m==='inox'?'Inox · éischter den ënneschte Stroumberäich.':'Stol · éischter den ieweschte Stroumberäich.'):'Fir dës Déckt gëtt et an der Tabell keng Wäerter. Huel d’Astellunge fir all Lag aus der Schweessuweisung (WPS).'))
+const band=ac?'#ffffff':'#2474ff',electrode=ac?'Wäiss · WZ8':'Blo · WL20'
+$('tigSwatch').style.backgroundColor=band
+put('tigType',electrode)
 const r=n*6,x=185-r,k=(w||2.4)*2.7,h=6+g*4
-svg.setAttribute('aria-label','TIG · Düs #'+n+' · '+g+' mm · '+amps)
+svg.setAttribute('aria-label','TIG · Düs #'+n+' · '+g+' mm · '+amps+' · '+electrode)
 svg.innerHTML=`<defs><linearGradient id="tigPink"><stop stop-color="#893f4b"/><stop offset=".34" stop-color="#ffd1bf"/><stop offset=".75" stop-color="#dd827d"/><stop offset="1" stop-color="#883847"/></linearGradient><radialGradient id="tigGlow"><stop stop-color="white"/><stop offset=".32" stop-color="#83ddff"/><stop offset="1" stop-color="#3776ff" stop-opacity="0"/></radialGradient></defs>
 <rect width="400" height="302" fill="#101923"/>
+<g font-family="Arial" font-size="16" font-weight="bold">
+<rect x="252" y="12" width="138" height="92" rx="10" fill="#1c2b40" stroke="#435773"/>
+<text x="264" y="35" fill="#c6d6e8">Wolfram</text>
+<path d="M265 46H365L379 53L365 60H265Z" fill="#a5b4c6"/>
+<rect id="tigBand" x="265" y="46" width="24" height="14" fill="${band}" stroke="#0b1321"/>
+<text x="264" y="86" fill="${ac?'#fff':'#8abaFF'}">${electrode}</text></g>
 <path fill="#354961" d="M145 0h80v67h-80Z"/><rect x="134" y="38" width="102" height="22" rx="6" fill="#667a91"/>
 <path fill="url(#tigPink)" d="M137 60h96l${r-40} 50v51H${x-8}v-51Z"/>
 <ellipse cx="185" cy="161" rx="${r+8}" ry="9" fill="#e49588"/><ellipse cx="185" cy="161" rx="${r}" ry="6" fill="#452f39"/>
@@ -668,6 +677,7 @@ svg.innerHTML=`<defs><linearGradient id="tigPink"><stop stop-color="#893f4b"/><s
 <path stroke="white" stroke-width="5" d="M185 208v25"/>
 <path stroke="#ffe328" fill="none" d="M${x-6} 117H24v-10M${185+k} 186H288v-10M${185+r+14} 212H300"/>
 <g font-family="Arial" font-weight="bold" font-size="16" fill="#ffe328"><text x="19" y="98">Düs #${n}</text><text x="268" y="145">Wolfram</text><text x="268" y="166">${row?"Ø "+fmt(w)+" mm":"WPS"}</text><text x="304" y="217">${row?fmt(row[0])+" L/min":"WPS"}</text><text x="20" y="286" fill="white">${g} mm · ${ac?'AC':'DCEN'} · ${amps}</text><text x="380" text-anchor="end" y="286" fill="white">${gas}</text></g>`
+if(svg.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$('tigBand').animate([{width:'0px'},{width:'24px'}],350)
 if(svg.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$('tigStreams').animate([{strokeDashoffset:0},{strokeDashoffset:-39}],{duration:1400,iterations:2})
 }
 $('tigPane').onchange=e=>renderTig(e.target!==$('tigCup'))
