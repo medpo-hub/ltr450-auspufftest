@@ -59,14 +59,14 @@
 <main id="atelier" hidden>
 <header><div><b>10 / ATELIER · FRÄSBÄNK</b><h1>Dréizuelrechner</h1></div><button class="noPrint" onclick="window.print()">Drécken / PDF</button></header>
 <style>#atelier .ops{display:flex;gap:8px;margin-bottom:16px}#atelier .ops button{flex:1}#atelier [aria-pressed=true]{background:#ffe328;color:#10151c}#atelier a{color:#bcd8ff}#atelier output{font-size:clamp(20px,3vw,32px)}#atelier summary{cursor:pointer}#atelier .millgrid>*{min-width:0}#atelier input::placeholder{color:#9eafbf}#atelier .answer small{color:white}</style>
-<article><div class="ops"><button id="drillMode">01 · Bueren</button><button id="millMode">02 · Fräsen</button><button id="tapMode" aria-pressed="false">03 · Gewindebohren</button></div>
-<style>#atelier .ops{flex-wrap:wrap}#atelier .ops button{flex:1 1 155px}#tapPane{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:center}#tapPane label{display:block;margin-bottom:12px}#tapPane svg{width:100%;border-radius:12px}#tapPane .answer{margin:12px 0}#tapPane small{display:block;line-height:1.55}@media(max-width:620px){#tapPane{grid-template-columns:1fr}}</style>
+<article><div class="ops"><button id="drillMode">01 · Bueren</button><button id="millMode">02 · Fräsen</button><button id="tapMode" aria-pressed="false">03 · Gewindebohren</button><button id="dieMode" aria-pressed="false">04 · Aussengewindeschneiden</button></div>
+<style>#atelier .ops{flex-wrap:wrap}#atelier .ops #dieMode{flex-basis:255px;overflow-wrap:anywhere}#atelier .ops button{flex:1 1 155px}#tapPane{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:center}#tapPane label{display:block;margin-bottom:12px}#tapPane svg{width:100%;border-radius:12px}#tapPane .answer{margin:12px 0}#tapPane small{display:block;line-height:1.55}@media(max-width:620px){#tapPane{grid-template-columns:1fr}}</style>
 <div id="tapPane" hidden><div>
 <label>Gewënn<select id="tapSize"></select></label>
 <label>Steigung P (mm)<select id="tapPitch"></select></label>
-<div class="answer" aria-live="polite"><b>KÄRBUERUNG</b><output id="tapHole"></output><small id="tapSpec"></small></div>
-<small>Fir geschnidde bannenzeg Gewënner. Fir Gewënnformer gëllen aner Duerchmiesser.</small>
-<small>Tabellen · <a href="https://voelkel.com/de/produktinfos/anwendungshinweise/kernloch-tabelle" target="_blank" rel="noopener">VÖLKEL</a> · <a href="https://www.gewindebohrer.de/en/service/technische-daten/tap-drill-sizes" target="_blank" rel="noopener">DIN 13</a></small></div>
+<div class="answer" aria-live="polite"><b id="threadTitle">KÄRBUERUNG</b><output id="tapHole"></output><small id="tapSpec"></small></div>
+<div id="dieNote" hidden><small>Richtwäert fir de Bolze virum Schneide mam Schneideisen. Kontrolléier d’Toleranz an d’Donnéeë vum Hiersteller.</small><small>Ø = Nennmooss − 0,1 × Steigung · <a href="https://werkstatt.physik.uzh.ch/files/praktikum/FrasenDrehenBohren.pdf#page=14" target="_blank" rel="noopener">Uni Zürich</a></small></div><div id="insideNote"><small>Fir geschnidde bannenzeg Gewënner. Fir Gewënnformer gëllen aner Duerchmiesser.</small>
+<small>Tabellen · <a href="https://voelkel.com/de/produktinfos/anwendungshinweise/kernloch-tabelle" target="_blank" rel="noopener">VÖLKEL</a> · <a href="https://www.gewindebohrer.de/en/service/technische-daten/tap-drill-sizes" target="_blank" rel="noopener">DIN 13</a></small></div></div>
 <svg id="tapView" viewBox="0 0 360 295" role="img"></svg></div>
 <div id="classicPane">
 <div class="millgrid"><label><span id="opLabel"></span><input id="opDia" inputmode="decimal" placeholder="z. B. 10"></label>
@@ -503,7 +503,36 @@ const threads={"1":{"0.25":0.75},"2":{"0.4":1.6},"3":{"0.35":2.65,"0.5":2.5},"4"
 const size=$('tapSize'),pitch=$('tapPitch'),view=$('tapView')
 for(const d of Object.keys(threads).sort((a,b)=>a-b))size.add(new Option('M'+fmt(+d),d))
 size.value='8'
+let externalThread=false
+function drawDie(d,p){
+const spec='M'+fmt(d)+' × '+fmt(p), diameter='Ø '+fmt((1000*d-100*p)/1000,3)+' mm'
+put('tapHole',diameter);put('tapSpec',spec)
+view.setAttribute('aria-label',spec+' · Bolzen '+diameter+' virum Schneiden')
+const r=25+6*Math.sqrt(d),x=180-r,w=2*r,step=5+7*Math.sqrt(p)
+let lines=''
+for(let y=53;y<160;y+=step)lines+='<path d="M'+x+' '+y+'l'+w+' '+step*.55+'" stroke="#253544" stroke-width="'+step*.36+'"/>'
+view.innerHTML=`<defs>
+<linearGradient id="dieMetal"><stop stop-color="#495968"/><stop offset=".29" stop-color="#e7eef6"/><stop offset=".66" stop-color="#98aabd"/><stop offset="1" stop-color="#475569"/></linearGradient>
+<clipPath id="cutZone"><rect id="cutReveal" x="${x}" y="48" width="${w}" height="105"/></clipPath></defs>
+<rect width="360" height="295" fill="#101923"/>
+<g fill="#e1eaf2" font-family="Arial" font-weight="bold"><text x="15" y="26">${spec}</text><text x="345" y="26" text-anchor="end" fill="#ffe328">P ${fmt(p)} mm</text></g>
+<path fill="url(#dieMetal)" d="M${x} 227V57l9 -9h${w-18}l9 9V227Z"/>
+<g clip-path="url(#cutZone)">${lines}</g>
+<g id="dieHead"><rect x="17" y="141" width="326" height="19" rx="6" fill="url(#dieMetal)"/>
+<rect x="65" y="127" width="230" height="47" rx="10" fill="url(#dieMetal)" stroke="#afc2d6"/>
+<path stroke="#273647" stroke-width="4" d="M68 134H292M68 167H292"/>
+<circle cx="82" cy="150" r="6" fill="#233344"/><circle cx="278" cy="150" r="6" fill="#233344"/>
+<text x="180" y="156" font-family="Arial" font-weight="bold" text-anchor="middle" fill="#101923">${spec}</text></g>
+<path stroke="#ffe328" fill="none" stroke-width="2" d="M${x} 230v31m0 -10h${w}m0 10v-31M${x+7} 246l-7 5 7 5M${x+w-7} 246l7 5 -7 5"/>
+<text x="180" y="283" fill="#ffe328" font-family="Arial" font-size="19" font-weight="bold" text-anchor="middle">${diameter}</text>`
+if(view.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const timing={duration:1700,easing:'ease-in-out'}
+$('dieHead').animate([{transform:'translateY(-105px)'},{transform:'translateY(0px)'}],timing)
+$('cutReveal').animate([{transform:'translateY(-105px)'},{transform:'translateY(0px)'}],timing)
+}
+}
 function drawTap(){
+if(externalThread)return drawDie(+size.value,+pitch.value)
 const d=+size.value,p=+pitch.value,b=threads[d][p],spec='M'+fmt(d)+' × '+fmt(p),hole='Ø '+fmt(b)+' mm'
 put('tapHole',hole);put('tapSpec',spec);view.setAttribute('aria-label',spec+' · Kärbuerung '+hole)
 const r=32+6*Math.sqrt(d),h=r*b/d,step=6+7*Math.sqrt(p),depth=r-h+3
@@ -524,12 +553,17 @@ for(const p of Object.keys(threads[size.value]).sort((a,b)=>b-a))pitch.add(new O
 drawTap()
 }
 size.onchange=setPitches;pitch.onchange=drawTap;setPitches()
-function tapActive(active){
+function tapActive(active,outside=false){
+externalThread=outside
+$('dieMode').setAttribute('aria-pressed',String(outside))
+$('insideNote').hidden=outside;$('dieNote').hidden=!outside
+put('threadTitle',outside?'BOLZEN VIRUM SCHNEIDEN':'KÄRBUERUNG')
 $('classicPane').hidden=active;$('tapPane').hidden=!active
-$('tapMode').setAttribute('aria-pressed',String(active))
+$('tapMode').setAttribute('aria-pressed',String(active&&!outside))
 if(active){for(const id of ['drillMode','millMode'])$(id).setAttribute('aria-pressed','false');drawTap()}
 }
 $('tapMode').onclick=()=>tapActive(true)
+$('dieMode').onclick=()=>tapActive(true,true)
 function showMode(mode){
 tapActive(false)
 st.mode=mode;let a=st[mode],mill=mode==='mill'
