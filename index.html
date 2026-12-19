@@ -59,7 +59,7 @@
 <main id="atelier" hidden>
 <header><div><b>10 / ATELIER · FRÄSBÄNK</b><h1>Dréizuelrechner</h1></div><button class="noPrint" onclick="window.print()">Drécken / PDF</button></header>
 <style>#atelier .ops{display:flex;gap:8px;margin-bottom:16px}#atelier .ops button{flex:1}#atelier [aria-pressed=true]{background:#ffe328;color:#10151c}#atelier a{color:#bcd8ff}#atelier output{font-size:clamp(20px,3vw,32px)}#atelier summary{cursor:pointer}#atelier .millgrid>*{min-width:0}#atelier input::placeholder{color:#9eafbf}#atelier .answer small{color:white}</style>
-<article><div class="ops"><button id="drillMode">01 · Bueren</button><button id="millMode">02 · Fräsen</button><button id="tapMode" aria-pressed="false">03 · Gewindebohren</button><button id="dieMode" aria-pressed="false">04 · Aussengewindeschneiden</button><button id="turnMode" aria-pressed="false">05 · Dréien</button><button id="tigMode" aria-pressed="false">07 · TIG-Schweessen</button></div>
+<article><div class="ops"><button id="drillMode">01 · Bueren</button><button id="millMode">02 · Fräsen</button><button id="tapMode" aria-pressed="false">03 · Gewindebohren</button><button id="dieMode" aria-pressed="false">04 · Aussengewindeschneiden</button><button id="turnMode" aria-pressed="false">05 · Dréien</button><button id="tigMode" aria-pressed="false">07 · TIG-Schweessen</button><button id="migMode" aria-pressed="false">08 · Schutzgas</button></div>
 <style>#atelier .ops{flex-wrap:wrap}#atelier .ops #dieMode{flex-basis:255px;overflow-wrap:anywhere}#atelier .ops button{flex:1 1 155px}#tapPane{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:center}#tapPane label{display:block;margin-bottom:12px}#tapPane svg{width:100%;border-radius:12px}#tapPane .answer{margin:12px 0}#tapPane small{display:block;line-height:1.55}@media(max-width:620px){#tapPane{grid-template-columns:1fr}}</style>
 <div id="tapPane" hidden><div>
 <label>Gewënn<select id="tapSize"></select></label>
@@ -88,6 +88,17 @@
 <svg id="tigArt" role="img" viewBox="0 0 400 302"></svg>
 <div class="answer" aria-live="polite"><div><b>STROUMSTÄERKT</b><output id="tigAmps"></output></div><div><b>AC / DC</b><output id="tigPol"></output></div><div><b>WOLFRAM · Ø</b><output id="tigW"></output><span style="display:inline-flex;align-items:center;gap:7px;margin-top:6px;font-weight:bold"><i id="tigSwatch" style="width:16px;height:16px;border:1px solid #9db4ce;border-radius:50%"></i><span id="tigType"></span></span></div><div><b>SCHUTZGAS</b><output id="tigGas"></output></div><div><b>GASDUERCHFLOSS</b><output id="tigFlow"></output></div><div><b>ZOSAZDROT · Ø</b><output id="tigRod"></output></div></div>
 <small id="tigInfo" aria-live="polite"></small><small><a href="https://www.ckworldwide.com/products/tungsten-specification" target="_blank" rel="noopener">Faarfcode vum Wolfram</a> · D’Markéierung ass um hënneschten Enn vun der Elektrod. D’Automatik wielt d’Düs nom ugewisene Wolframduerchmiesser an der Grafik. Kontrolléier d’Gasofdeckung an d’Kompatibilitéit mam Brenner. <a target="_blank" rel="noopener" href="https://ch-delivery.lincolnelectric.com/api/public/content/4f4f2939fbe44115ab50586a1e54e78d?v=5de8cd89#page=95">Lincoln Electric · B.2</a> · Kontrolléier de Stroumberäich vum Geschier. <a target="_blank" rel="noopener" href="https://www.iso-oerlikon.ch/files/public/pdfs/downloads/WIG_TIG-2024.pdf?dwd=download#page=39">Oerlikon · S. 39</a> · <a target="_blank" rel="noopener" href="https://www.ckworldwide.com/asset/65779b64a92db/CKWW_Form_116_2023_Update_WEB.pdf#page=8">CK Worldwide · Düsen</a></small></div>
+<style>#migPane{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:16px}#migPane label{display:block;margin-bottom:12px}#migPane svg{width:100%;border-radius:14px}#migPane .answer{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:16px;margin:0}#migPane output{display:block;font-size:clamp(18px,2.4vw,25px)}#migPane small{line-height:1.55;grid-column:1/-1}@media(max-width:640px){#migPane{grid-template-columns:1fr}}</style>
+<div id="migPane" hidden><div><h2>Schutzgas · MIG/MAG</h2>
+<label>Material<select id="migMetal"><option value="steel">Baustol</option><option value="inox">Inox · 316L</option><option value="alu">Aluminium · fir 5356</option></select></label>
+<div class="millgrid"><label>Bleckdéckt<select id="migGauge"></select></label><label>Drot · Ø<select id="migWire"></select></label></div>
+<small id="migGuide"></small></div>
+<svg id="migArt" viewBox="0 0 400 288" role="img"></svg>
+<div class="answer" aria-live="polite">
+<div><b>SPANNUNG</b><output id="migV"></output></div><div><b>DROTVIRSCHUB</b><output id="migFeed"></output></div>
+<div><b>VERFAREN · POLARITÉIT</b><output id="migModeInfo"></output><small>Drot um Pluspol</small></div>
+<div><b>SCHUTZGAS</b><output id="migGas"></output></div><div><b>GASDUERCHFLOSS</b><output>8–12 L/min</output></div><div><b>DROT · RULL</b><output id="migRoll"></output></div></div>
+<small>Startwäerter fir de <a href="https://www.xcelarc.nz/wp-content/uploads/2022/08/XA-MIG165V-XA-VIPER-165-Manual-M-Series_2024_E.pdf#page=30" target="_blank" rel="noopener">Xcel-Arc Viper MIG 165 · S. 30</a> mat Massivdrot. Kontrolléier d’Tabell vun denger Maschinn an d’Eegnung vum Drot fir deng Legierung. Maach eng Prouf um selwechte Material.</small></div>
 <div id="classicPane">
 <div class="millgrid"><label><span id="opLabel"></span><input id="opDia" inputmode="decimal" placeholder="z. B. 10"></label>
 <label>Material<select id="opMat"><option value="inox">Inox · mëttel Festegkeet</option><option value="steel">Eisen · mëlle Baustol</option><option value="alu">Aluminium · mëll</option><option value="plastic">Plastik · ongefëllt</option><option value="wood">Holz · Hartholz</option></select></label></div>
@@ -576,6 +587,7 @@ size.onchange=setPitches;pitch.onchange=drawTap;setPitches()
 function tapActive(active,outside=false){
 $('turnPane').hidden=true;$('turnMode').setAttribute('aria-pressed','false')
 $('tigPane').hidden=true;$('tigMode').setAttribute('aria-pressed','false')
+$('migPane').hidden=true;$('migMode').setAttribute('aria-pressed','false')
 externalThread=outside
 $('dieMode').setAttribute('aria-pressed',String(outside))
 $('insideNote').hidden=outside;$('dieNote').hidden=!outside
@@ -700,6 +712,52 @@ $('tigMode').onclick=()=>{
 tapActive(false);$('classicPane').hidden=true;$('tigPane').hidden=false
 for(const id of ['drillMode','millMode','tigMode'])$(id).setAttribute('aria-pressed',String(id==='tigMode'))
 renderTig(true)
+}
+// Xcel-Arc Viper MIG 165, p.30. Each pair is voltage and wire speed.
+const migRows={
+steel:{gas:'Ar 93 % · CO₂ 5 % · O₂ 2 %',wire:'ER70S-6',sizes:{8:[[14.4,3.9],[15.5,4.3],[17.6,6.1],[18.4,7.1],[19.7,9.6],[21.7,11.9]],9:[[15.5,4.4],[17,5],[18,6.3],[18.8,7],[20.7,9.1],[22,9.6]]}},
+inox:{gas:'Ar 98 % · CO₂ 2 %',wire:'316LSi',sizes:{8:[[14.5,4],[15.4,4.4],[18.1,7],[18.9,9.8],[20.8,9.9],[21.8,12.9]],9:[[15.8,4.5],[17.4,5.2],[19,7.1],[19.8,8],[21,9.7],[22,11.7]]}},
+alu:{gas:'Argon 100 %',wire:'5356',sizes:{10:[null,null,[15.7,9.7],[16.7,10.2],[17.6,11.4],[20.4,13.9]]}}}
+function drawMig(){
+const m=val('migMetal'),a=m==='alu',data=migRows[m],wire=$('migWire'),gauge=$('migGauge'),svg=$('migArt')
+function options(el,values,label){
+const prev=+el.value
+el.replaceChildren()
+for(const x of values)el.add(new Option(label(x),String(x)))
+el.value=String(values.includes(prev)?prev:values[0])
+}
+options(wire,Object.keys(data.sizes).map(Number),x=>fmt(x/10)+' mm')
+const ds=[1,2,3,4,6,8],pairs=data.sizes[wire.value]
+options(gauge,ds.filter((x,i)=>pairs[i]),x=>x+' mm')
+const d=+gauge.value,w=wire.value/10,[v,f]=pairs[ds.indexOf(d)],mode=a?'MIG':'MAG',color=m==='steel'?'#f7af70':'#e1ebff'
+put('migGuide',a?'Tabell fir Aluminium · 3, 4, 6 an 8 mm.':'Tabell fir '+(m==='steel'?'Stol':'Inox')+' · 1, 2, 3, 4, 6 an 8 mm.')
+put('migV',fmt(v)+' V');put('migFeed',fmt(f)+' m/min');put('migGas',data.gas)
+put('migModeInfo',mode+' · DC+');put('migRoll',data.wire+' · '+(a?'U':'V')+'-Profil')
+svg.setAttribute('aria-label',mode+' · '+d+' mm · '+data.wire+' · '+fmt(f)+' m/min')
+svg.innerHTML=`<defs><linearGradient id="migCopper"><stop stop-color="#773e29"/><stop offset=".32" stop-color="#ffce96"/><stop offset=".7" stop-color="#ba6740"/><stop offset="1" stop-color="#6c321e"/></linearGradient><radialGradient id="migLight"><stop stop-color="white"/><stop offset=".3" stop-color="#89eaff"/><stop offset="1" stop-color="#267bff" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="288" fill="#101923"/>
+<path d="M143 0h114v52H143Z" fill="#394959"/>
+<path d="M145 126H255L283 218H117Z" fill="#78e0ff" opacity=".14"/>
+<path id="migStream" d="M158 124l-27 85M242 124l27 85" stroke="#90e5ff" fill="none" stroke-dasharray="7 6" stroke-width="2"/>
+<path d="M130 42h140v38l-14 54h-22V63h-68v71h-22l-14-54Z" fill="url(#migCopper)"/>
+<rect x="181" y="58" width="38" height="90" rx="5" fill="url(#migCopper)"/>
+<path d="M200 148v55" stroke="${color}" stroke-width="${w*8}"/>
+<path id="migMove" d="M200 148v55" stroke="#765646" stroke-width="${w*4}" stroke-dasharray="4 9"/>
+<rect x="18" y="218" width="364" height="${6+4*d}" fill="${m==='steel'?'#64778c':'#afbdca'}"/>
+<ellipse cx="200" cy="218" rx="26" ry="5" fill="#ffb331"/>
+<circle cx="200" cy="210" r="44" fill="url(#migLight)"/><path d="M200 202v16" stroke="white" stroke-width="5"/>
+<path d="M25 92h110M219 110h78M205 170h94M27 183h116" stroke="#ffe328"/>
+<g fill="#ffe328" font-family="Arial" font-weight="bold" font-size="16"><text x="20" y="82">Gasdüs</text><text x="274" y="99">Kontaktspëtzt</text><text x="276" y="159">Ø ${fmt(w)} mm</text><text x="20" y="173">8–12 L/min</text><text x="20" y="278">${mode} · ${d} mm</text><text x="378" y="278" text-anchor="end">${fmt(v)} V · ${fmt(f)} m/min</text></g>`
+if(svg.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+$('migMove').animate([{strokeDashoffset:0},{strokeDashoffset:-65}],{duration:5000/f,iterations:3})
+$('migStream').animate([{strokeDashoffset:0},{strokeDashoffset:-39}],{duration:1400,iterations:2})
+}
+}
+$('migPane').onchange=drawMig
+$('migMode').onclick=()=>{
+tapActive(false);$('classicPane').hidden=true;$('migPane').hidden=false
+for(const id of ['drillMode','millMode','migMode'])$(id).setAttribute('aria-pressed',String(id==='migMode'))
+drawMig()
 }
 $('classicPane').oninput=save
 showMode(st.mode)
