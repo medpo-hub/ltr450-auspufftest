@@ -59,7 +59,7 @@
 <main id="atelier" hidden>
 <header><div><b>10 / ATELIER · FRÄSBÄNK</b><h1>Dréizuelrechner</h1></div><button class="noPrint" onclick="window.print()">Drécken / PDF</button></header>
 <style>#atelier .ops{display:flex;gap:8px;margin-bottom:16px}#atelier .ops button{flex:1}#atelier [aria-pressed=true]{background:#ffe328;color:#10151c}#atelier a{color:#bcd8ff}#atelier output{font-size:clamp(20px,3vw,32px)}#atelier summary{cursor:pointer}#atelier .millgrid>*{min-width:0}#atelier input::placeholder{color:#9eafbf}#atelier .answer small{color:white}</style>
-<article><div class="ops"><button id="drillMode">01 · Bueren</button><button id="millMode">02 · Fräsen</button><button id="tapMode" aria-pressed="false">03 · Gewindebohren</button><button id="dieMode" aria-pressed="false">04 · Aussengewindeschneiden</button></div>
+<article><div class="ops"><button id="drillMode">01 · Bueren</button><button id="millMode">02 · Fräsen</button><button id="tapMode" aria-pressed="false">03 · Gewindebohren</button><button id="dieMode" aria-pressed="false">04 · Aussengewindeschneiden</button><button id="turnMode" aria-pressed="false">05 · Dréien</button></div>
 <style>#atelier .ops{flex-wrap:wrap}#atelier .ops #dieMode{flex-basis:255px;overflow-wrap:anywhere}#atelier .ops button{flex:1 1 155px}#tapPane{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:center}#tapPane label{display:block;margin-bottom:12px}#tapPane svg{width:100%;border-radius:12px}#tapPane .answer{margin:12px 0}#tapPane small{display:block;line-height:1.55}@media(max-width:620px){#tapPane{grid-template-columns:1fr}}</style>
 <div id="tapPane" hidden><div>
 <label>Gewënn<select id="tapSize"></select></label>
@@ -68,6 +68,14 @@
 <div id="dieNote" hidden><small>Richtwäert fir de Bolze virum Schneide mam Schneideisen. Kontrolléier d’Toleranz an d’Donnéeë vum Hiersteller.</small><small>Ø = Nennmooss − 0,1 × Steigung · <a href="https://werkstatt.physik.uzh.ch/files/praktikum/FrasenDrehenBohren.pdf#page=14" target="_blank" rel="noopener">Uni Zürich</a></small></div><div id="insideNote"><small>Fir geschnidde bannenzeg Gewënner. Fir Gewënnformer gëllen aner Duerchmiesser.</small>
 <small>Tabellen · <a href="https://voelkel.com/de/produktinfos/anwendungshinweise/kernloch-tabelle" target="_blank" rel="noopener">VÖLKEL</a> · <a href="https://www.gewindebohrer.de/en/service/technische-daten/tap-drill-sizes" target="_blank" rel="noopener">DIN 13</a></small></div></div>
 <svg id="tapView" viewBox="0 0 360 295" role="img"></svg></div>
+<style>#atelier #turnPane{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:center}#turnPane label{display:block;margin-bottom:12px}#turnPane svg{width:100%;border-radius:12px}#turnPane .answer{grid-column:1/-1;margin:0}#turnPane small{display:block;line-height:1.55}@media(max-width:650px){#atelier #turnPane{grid-template-columns:1fr}}</style>
+<div id="turnPane" hidden><div>
+<label>Werkstéck · Duerchmiesser (mm)<input id="latDia" inputmode="decimal" value="40"></label>
+<label>Material vum Werkstéck<select id="latMat"><option value="steel">Eisen · mëlle Baustol</option><option value="inox">Inox</option><option value="alu">Aluminium</option><option value="brass">Messing</option><option value="cast">Grauguss</option><option value="bronze">Phosphorbronze</option></select></label>
+<div class="millgrid"><label>Dréimeessel<select id="latTool"><option value="0">HSS</option><option value="1">Hartmetall</option></select></label><label>Veraarbechtung<select id="latCut"><option value="0">Schruppen</option><option value="1">Schlichten</option></select></label></div></div>
+<svg id="latView" viewBox="0 0 400 270" role="img"></svg>
+<div class="answer" aria-live="polite"><div class="millgrid"><div><b>DRÉIZUEL</b><output id="latRPM"></output></div><div><b>VIRSCHUB</b><output id="latFeed"></output><small id="latV"></small></div></div><small id="latNote"></small></div>
+<small style="grid-column:1/-1">Richtwäerter fir baussenzegt Längsdréien. Kontrolléier d’Grenze vum Fudder, der Maschinn an dem Geschier. <a target="_blank" rel="noopener" href="https://www.binils.com/wp-content/uploads/2022/06/ME-8793-UNIT-5_Watermark_Watermark_Watermark_Compress.pdf#page=6">Schnëttdaten</a> · <a target="_blank" rel="noopener" href="https://www.mie.utoronto.ca/wp-content/uploads/2016/10/MODULE-3-The-Lathe.pdf#page=7">Virschub</a></small></div>
 <div id="classicPane">
 <div class="millgrid"><label><span id="opLabel"></span><input id="opDia" inputmode="decimal" placeholder="z. B. 10"></label>
 <label>Material<select id="opMat"><option value="inox">Inox · mëttel Festegkeet</option><option value="steel">Eisen · mëlle Baustol</option><option value="alu">Aluminium · mëll</option><option value="plastic">Plastik · ongefëllt</option><option value="wood">Holz · Hartholz</option></select></label></div>
@@ -554,6 +562,7 @@ drawTap()
 }
 size.onchange=setPitches;pitch.onchange=drawTap;setPitches()
 function tapActive(active,outside=false){
+$('turnPane').hidden=true;$('turnMode').setAttribute('aria-pressed','false')
 externalThread=outside
 $('dieMode').setAttribute('aria-pressed',String(outside))
 $('insideNote').hidden=outside;$('dieNote').hidden=!outside
@@ -573,6 +582,51 @@ put('opLabel',mill?'Fräsduerchmiesser D (mm)':'Buererduerchmiesser D (mm)')
 $('opDia').value=a.d||'';$('opMat').value=a.m||'steel';$('opZ').value=a.z||'2';$('opCut').value=a.c||'rough';calc()
 }
 for(let m of ['drill','mill'])$(m+'Mode').onclick=()=>{showMode(m);save()}
+// Cutting speeds HSS rough/finish, carbide rough/finish (m/min), followed by feed presets (mm/rev).
+const latheData={
+steel:[40,60,90,180,.26,.1,.25,.16,'#aab9ca'],
+inox:[15,18,27,45,.5,.1,.5,.1,'#c7d4da'],
+alu:[90,150,240,360,.4,.1,.4,.21,'#e1e9ef'],
+brass:[75,100,180,270,.4,.1,.3,.21,'#e4b85e'],
+cast:[18,27,60,100,.4,.2,.4,.2,'#85909b'],
+bronze:[18,36,120,180,.4,.1,.3,.21,'#c7804a']}
+function turnCalc(d,m,t,c){
+const row=latheData[m],i=2*t+c,n=row[i]*1000/(Math.PI*d),f=row[i+4]
+return {n,f,v:n*f,color:row[8]}
+}
+function renderLathe(){
+const d=num(val('latDia')),m=val('latMat'),t=+val('latTool'),c=+val('latCut'),svg=$('latView')
+const {n,f,v,color}=turnCalc(d,m,t,c)
+if(!(d>0&&n>=.01&&n<1e8&&v>=.01)){
+put('latRPM','–');put('latFeed','–');put('latV','');put('latNote','Kontrolléier den Duerchmiesser a mm.');svg.replaceChildren();svg.removeAttribute('aria-label');return
+}
+put('latRPM',fmt(n)+' U/min');put('latFeed',fmt(f)+' mm/U');put('latV',fmt(v)+' mm/min');put('latNote','Theoreetesche Virschub bei der berechenter Dréizuel.')
+const r=18+52*d/(d+38),a=c?3:9,y=115+r,top=115-r,tip=y-a,title='Ø '+fmt(d,4)+' mm'
+svg.setAttribute('aria-label','Längsdréien · '+title)
+svg.innerHTML=`<defs><linearGradient id="latSteel" x2="0" y2="1"><stop stop-color="#364557"/><stop offset=".32" stop-color="${color}"/><stop offset=".43" stop-color="white"/><stop offset=".66" stop-color="${color}"/><stop offset="1" stop-color="#263548"/></linearGradient>
+<clipPath id="latClip"><rect id="latStock" x="-140" y="28" width="288" height="174"/></clipPath></defs>
+<rect width="400" height="270" fill="#101923"/>
+<g fill="url(#latSteel)"><rect x="48" y="${top+a}" width="264" height="${2*(r-a)}"/><ellipse cx="312" cy="115" rx="14" ry="${r-a}" stroke="${color}"/>
+<g clip-path="url(#latClip)"><rect x="48" y="${top}" width="265" height="${2*r}"/></g>
+<rect x="-10" y="27" width="63" height="176" rx="6"/><rect x="40" y="${top-16}" width="38" height="17"/><rect x="40" y="${y-1}" width="38" height="17"/></g>
+<g id="latFace" stroke="#394653" stroke-width="3"><path d="M312 115v-${r-a-2}"/><circle cx="312" cy="115" r="3" fill="#101923"/></g>
+<g id="latCutter"><path d="M153 ${tip+9}l49 21v88h-37Z" fill="#596b80" stroke="#afbdc9"/><path d="M148 ${tip}l40 15 -29 17Z" fill="${t?'#ffd044':'#d7e4f2'}" stroke="#162636"/><circle cx="164" cy="${tip+15}" r="4" fill="#334356"/></g>
+<path d="M92 ${top}h20m-10 0v${2*r}m-10 0h20M102 ${top}V33h15M295 225H229l10 -7m-10 7 10 7" fill="none" stroke="#ffe328" stroke-width="2"/>
+<g font-family="Arial" font-weight="bold" font-size="16" fill="#ffe328"><text x="123" y="38">${title}</text><text x="385" y="251" text-anchor="end">${fmt(f)} mm/U</text><text x="16" y="251" fill="#fff">${t?'Hartmetall':'HSS'}</text></g>`
+if(svg.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const ms=c?3300:2300
+$('latCutter').animate([{transform:'translateX(164px)'},{transform:'translateX(0px)'}],ms)
+$('latStock').animate([{transform:'translateX(164px)'},{transform:'translateX(0px)'}],ms)
+$('latFace').style.transformOrigin='312px 115px'
+$('latFace').animate([0,1,2,3,4].map(i=>({transform:'scaleX('+(14/(r-a))+') rotate('+(90*i)+'deg)'})),{duration:ms/5,iterations:5})
+}
+}
+$('turnPane').oninput=renderLathe
+$('turnMode').onclick=()=>{
+tapActive(false);$('classicPane').hidden=true;$('turnPane').hidden=false
+for(const id of ['drillMode','millMode','turnMode'])$(id).setAttribute('aria-pressed',String(id==='turnMode'))
+renderLathe()
+}
 $('classicPane').oninput=save
 showMode(st.mode)
 }
