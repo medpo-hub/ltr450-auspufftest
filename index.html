@@ -80,7 +80,7 @@
 <div id="tigPane" hidden>
 <div><h2>TIG · Schweessen</h2>
 <label>Material<select id="tigMetal"><option value="alu">Aluminium</option><option value="inox">Inox</option><option value="steel">Niddreglegéierte Stol</option></select></label>
-<div class="millgrid"><label>Bleckdéckt<select id="tigGauge"><option value="2">2 mm</option><option value="4">4 mm</option><option value="6">6 mm</option><option value="8">8 mm</option><option value="10">10 mm</option><option value="12">12 mm</option><option value="14">14 mm</option><option value="16">16 mm</option><option value="18">18 mm</option><option value="20">20 mm</option></select></label>
+<div class="millgrid"><label>Bleckdéckt<select id="tigGauge"><option value="1">1 mm</option><option value="2">2 mm</option><option value="3">3 mm</option><option value="4">4 mm</option><option value="5">5 mm</option><option value="6">6 mm</option></select></label>
 <label>Naht<select id="tigJoint"><option value="0">Stoussnaht</option><option value="1">Kehlnaht</option></select></label></div>
 <label>Gasdüs · bannenzegen Ø<select id="tigCup"></select></label></div>
 <svg id="tigArt" role="img" viewBox="0 0 400 302"></svg>
@@ -639,7 +639,7 @@ for(const id of ['drillMode','millMode','turnMode'])$(id).setAttribute('aria-pre
 renderLathe()
 }
 // Oerlikon p. 39: gas flow, representative electrode, filler, range.
-const tigChart={2:[7,2.4,'2,0–2,4','70–120'],4:[8,3.2,'3','140–160'],6:[9,4.8,'4,0–4,8','180–240']}
+const tigChart={1:[7,1.6,'1,6','30–55'],3:[8,3.2,'3','130–150'],5:[9,4,'4','150–190'],2:[7,2.4,'2,0–2,4','70–120'],4:[8,3.2,'3','140–160'],6:[9,4.8,'4,0–4,8','180–240']}
 function renderTig(reset){
 const m=val('tigMetal'),g=+val('tigGauge'),j=+val('tigJoint'),ac=m==='alu',row=tigChart[g],cups=[4,5,6,7,8,10,12],sel=$('tigCup'),svg=$('tigArt')
 if(reset&&!sel.options.length){
@@ -647,9 +647,9 @@ for(const n of cups)sel.add(new Option('#'+n+' · '+fmt(n*25.4/16)+' mm',n))
 sel.value='8'
 }
 const n=+sel.value,w=row?.[1],gas='Argon',amps=row?row[3]+' A':'WPS',rod=row?.[2]
-put('tigAmps',amps);put('tigPol',ac?'AC':'DCEN · Elektrod −');put('tigGas',gas);put('tigFlow',row?fmt(row[0])+' L/min':'WPS');put('tigW',row?(g===2?'2,0–2,4':fmt(w))+' mm':'WPS');put('tigRod',row?rod+' mm':'WPS')
+put('tigAmps',amps);put('tigPol',ac?'AC':'DCEN · Elektrod −');put('tigGas',gas);put('tigFlow',row?fmt(row[0])+' L/min':'WPS');put('tigW',row?(g===2?'2,0–2,4':g===3?'2,5–3,2':fmt(w))+' mm':'WPS');put('tigRod',row?rod+' mm':'WPS')
 put('tigInfo',g+' mm · '+(j?'Kehlnaht':'Stoussnaht')+' · '+(row?'Allgemeng Richtwäerter ouni Ënnerscheed no Nahtform. '+(ac?'':m==='inox'?'Inox · éischter den ënneschte Stroumberäich.':'Stol · éischter den ieweschte Stroumberäich.'):'Fir dës Déckt gëtt et an der Tabell keng Wäerter. Huel d’Astellunge fir all Lag aus der Schweessuweisung (WPS).'))
-const r=n*6,x=185-r,k=(w||2.4)*2.7,h=6+g*1.25
+const r=n*6,x=185-r,k=(w||2.4)*2.7,h=6+g*4
 svg.setAttribute('aria-label','TIG · Düs #'+n+' · '+g+' mm · '+amps)
 svg.innerHTML=`<defs><linearGradient id="tigPink"><stop stop-color="#893f4b"/><stop offset=".34" stop-color="#ffd1bf"/><stop offset=".75" stop-color="#dd827d"/><stop offset="1" stop-color="#883847"/></linearGradient><radialGradient id="tigGlow"><stop stop-color="white"/><stop offset=".32" stop-color="#83ddff"/><stop offset="1" stop-color="#3776ff" stop-opacity="0"/></radialGradient></defs>
 <rect width="400" height="302" fill="#101923"/>
