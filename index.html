@@ -82,6 +82,8 @@
 <label>Material<select id="tigMetal"><option value="alu">Aluminium</option><option value="inox">Inox</option><option value="steel">Niddreglegéierte Stol</option></select></label>
 <div class="millgrid"><label>Bleckdéckt<select id="tigGauge"><option value="1">1 mm</option><option value="2">2 mm</option><option value="3">3 mm</option><option value="4">4 mm</option><option value="5">5 mm</option><option value="6">6 mm</option></select></label>
 <label>Naht<select id="tigJoint"><option value="0">Stoussnaht</option><option value="1">Kehlnaht</option></select></label></div>
+<label>Wolframelektrod · Faarf<select id="tigChoice"><option value="auto" id="tigAuto">Automatesch</option><option value="gold">Gold · WL15</option><option value="blue">Blo · WL20</option><option value="red">Rout · WT20</option><option value="silver">Sëlwer · Typ kontrolléieren</option><option value="white">Wäiss · WZ8</option></select></label>
+<small id="tigChoiceNote" aria-live="polite" style="display:block;margin-bottom:12px"></small>
 <label>Gasdüs · bannenzegen Ø<select id="tigCup"></select></label></div>
 <svg id="tigArt" role="img" viewBox="0 0 400 302"></svg>
 <div class="answer" aria-live="polite"><div><b>STROUMSTÄERKT</b><output id="tigAmps"></output></div><div><b>AC / DC</b><output id="tigPol"></output></div><div><b>WOLFRAM · Ø</b><output id="tigW"></output><span style="display:inline-flex;align-items:center;gap:7px;margin-top:6px;font-weight:bold"><i id="tigSwatch" style="width:16px;height:16px;border:1px solid #9db4ce;border-radius:50%"></i><span id="tigType"></span></span></div><div><b>SCHUTZGAS</b><output id="tigGas"></output></div><div><b>GASDUERCHFLOSS</b><output id="tigFlow"></output></div><div><b>ZOSAZDROT · Ø</b><output id="tigRod"></output></div></div>
@@ -653,7 +655,17 @@ sel.value='auto'
 const n=sel.value==='auto'?recommended:+sel.value,w=row?.[1],gas='Argon',amps=row?row[3]+' A':'WPS',rod=row?.[2]
 put('tigAmps',amps);put('tigPol',ac?'AC':'DCEN · Elektrod −');put('tigGas',gas);put('tigFlow',row?fmt(row[0])+' L/min':'WPS');put('tigW',row?(g===2?'2,0–2,4':g===3?'2,5–3,2':fmt(w))+' mm':'WPS');put('tigRod',row?rod+' mm':'WPS')
 put('tigInfo',g+' mm · '+(j?'Kehlnaht':'Stoussnaht')+' · '+(row?'Allgemeng Richtwäerter ouni Ënnerscheed no Nahtform. '+(ac?'':m==='inox'?'Inox · éischter den ënneschte Stroumberäich.':'Stol · éischter den ieweschte Stroumberäich.'):'Fir dës Déckt gëtt et an der Tabell keng Wäerter. Huel d’Astellunge fir all Lag aus der Schweessuweisung (WPS).'))
-const band=ac?'#ffffff':'#2474ff',electrode=ac?'Wäiss · WZ8':'Blo · WL20'
+const colors={gold:['#ffc83a','Gold · WL15'],blue:['#2474ff','Blo · WL20'],red:['#ed4046','Rout · WT20'],silver:['#b8c2ce','Sëlwer'],white:['#ffffff','Wäiss · WZ8']}
+const preferred=ac?'white':'blue',choice=val('tigChoice'),active=choice==='auto'?preferred:choice
+const [band,electrode]=colors[active]
+put('tigAuto','Auto · '+colors[preferred][1])
+let note=choice==='auto'?'Automatesch nom Material.':'Empfehlung fir dëst Material · '+colors[preferred][1]+'.'
+if(active==='silver')note+=' Sëlwer eleng bestëmmt den Typ net. Kontrolléier de Code op der Verpackung virum Asaz.'
+if(active==='red')note+=' WT20 enthält radioaktivt Thorium. Benotz léiwer eng thoriumfräi Elektrod.'
+if((ac&&active==='red')||(!ac&&active==='white'))note+=' Fir dës Stroumaart net recommandéiert.'
+if(ac&&active==='gold')note+=' Kontrolléier d’AC-Eegnung beim Hiersteller.'
+put('tigChoiceNote',note)
+$('tigChoiceNote').style.color=['red','silver'].includes(active)||(!ac&&active==='white')?'#ffd36a':''
 $('tigSwatch').style.backgroundColor=band
 put('tigType',electrode)
 const r=n*6,x=185-r,k=(w||2.4)*2.7,h=6+g*4
@@ -665,7 +677,7 @@ svg.innerHTML=`<defs><linearGradient id="tigPink"><stop stop-color="#893f4b"/><s
 <text x="264" y="35" fill="#c6d6e8">Wolfram</text>
 <path d="M265 46H365L379 53L365 60H265Z" fill="#a5b4c6"/>
 <rect id="tigBand" x="265" y="46" width="24" height="14" fill="${band}" stroke="#0b1321"/>
-<text x="264" y="86" fill="${ac?'#fff':'#8abaFF'}">${electrode}</text></g>
+<text x="264" y="86" fill="${active==='blue'?'#8abaff':active==='red'?'#ff8b89':band}">${electrode}</text></g>
 <path fill="#354961" d="M145 0h80v67h-80Z"/><rect x="134" y="38" width="102" height="22" rx="6" fill="#667a91"/>
 <path fill="url(#tigPink)" d="M137 60h96l${r-40} 50v51H${x-8}v-51Z"/>
 <ellipse cx="185" cy="161" rx="${r+8}" ry="9" fill="#e49588"/><ellipse cx="185" cy="161" rx="${r}" ry="6" fill="#452f39"/>
@@ -680,7 +692,10 @@ svg.innerHTML=`<defs><linearGradient id="tigPink"><stop stop-color="#893f4b"/><s
 if(svg.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$('tigBand').animate([{width:'0px'},{width:'24px'}],350)
 if(svg.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$('tigStreams').animate([{strokeDashoffset:0},{strokeDashoffset:-39}],{duration:1400,iterations:2})
 }
-$('tigPane').onchange=e=>renderTig(e.target!==$('tigCup'))
+$('tigPane').onchange=e=>{
+if(e.target===$('tigMetal'))$('tigChoice').value='auto'
+renderTig(e.target!==$('tigCup')&&e.target!==$('tigChoice'))
+}
 $('tigMode').onclick=()=>{
 tapActive(false);$('classicPane').hidden=true;$('tigPane').hidden=false
 for(const id of ['drillMode','millMode','tigMode'])$(id).setAttribute('aria-pressed',String(id==='tigMode'))
