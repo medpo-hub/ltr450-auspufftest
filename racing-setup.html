@@ -19,6 +19,16 @@
 #ltrRaceTool .result{display:grid;gap:4px}
 #ltrRaceTool .measure{display:grid;grid-template-columns:142px 1fr;gap:12px;align-items:center}
 #ltrRaceTool .measure svg{width:100%;height:auto;display:block}
+#ltrRaceTool .camMeasure{grid-template-columns: minmax(200px,270px) 1fr}
+#ltrRaceTool .camMeasure svg{max-width:270px}
+#ltrRaceTool .h-caption{fill:#ffe328!important;font-weight:650}
+#ltrRaceTool .h-trace{stroke-dasharray:100;stroke-dashoffset:100;animation:ltrHeightSweep 1.8s ease-in-out 3}
+#ltrRaceTool .camMeasure:has([data-key=camH]:focus) .h-trace{animation:ltrHeightFocus 1.8s ease-in-out 3}
+@keyframes ltrHeightSweep{0%{stroke-dashoffset:100;opacity:1}65%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ltrHeightFocus{0%{stroke-dashoffset:100;opacity:1}65%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@media(prefers-reduced-motion:reduce){#ltrRaceTool .h-trace{animation:none!important}}
+@media(max-width:580px){#ltrRaceTool .camMeasure{grid-template-columns:1fr}#ltrRaceTool .camMeasure svg{max-width:240px;margin:auto}}
+
 #ltrRaceTool .measure svg text{font-family:inherit;font-size:12px;fill:var(--foreground)}
 #ltrRaceTool .outline{stroke:var(--foreground);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
 #ltrRaceTool .tire{fill:color-mix(in srgb,var(--foreground) 15%,var(--background));stroke:var(--foreground);stroke-width:1.4}
@@ -87,18 +97,29 @@
 <hr>
 <div class="section">
 <h3>Sturz · Carrossage / Camber</h3>
-<div class="measure">
-<svg viewBox="0 0 142 146" role="img" aria-label="Vue de face: negativ Camber wann d'Spëtzt vum Rad no bannen geneigt ass.">
-<path class="outline" d="M5 130H137M36 83L61 65H81L106 83M36 104H106"/>
-<path class="reference" d="M13 18V130M129 18V130"/>
-<g id="ltrCamL"><rect x="14" y="22" width="23" height="106" rx="6" class="tire"/><path class="outline" d="M21 29V122M30 29V122"/></g>
-<g id="ltrCamR"><rect x="105" y="22" width="23" height="106" rx="6" class="tire"/><path class="outline" d="M112 29V122M121 29V122"/></g>
-<path class="marked" d="M13 16H31M13 12V20M31 12V20"/>
-<text x="70" y="12" text-anchor="middle">Δ</text>
-<text x="71" y="143" text-anchor="middle">Vue avant</text>
+<div class="measure camMeasure">
+<svg id="ltrCamDiagram" viewBox="0 0 240 195" role="img" aria-label="H ass d'Rad-Héicht, de vertikalen Ofstand tëscht dem ieweschten an ënneschte Moosspunkt um Rad.">
+<path class="outline" d="M37 163H229M90 95L110 70H139L160 95M90 120H160"/>
+<path class="reference" d="M76 25V163M174 25V163"/>
+<g id="ltrCamL"><rect x="61" y="35" width="30" height="121" rx="8" class="tire"/><path class="outline" d="M68 43V148M84 43V148"/><path class="reference" d="M76 35V156"/><circle cx="76" cy="35" r="3.5" fill="#ffe328"/><circle cx="76" cy="156" r="3.5" fill="#ffe328"/></g>
+<g id="ltrCamR"><rect x="159" y="35" width="30" height="121" rx="8" class="tire"/><path class="outline" d="M166 43V148M182 43V148"/></g>
+<g fill="none" stroke="#ffe328" stroke-width="1.5" stroke-linecap="round">
+<path id="ltrHtop" d="M33 35H76" stroke-dasharray="3 3"/>
+<path d="M33 156H76" stroke-dasharray="3 3"/>
+<path id="ltrHdim" d="M33 156V35M28 42L33 35L38 42M28 149L33 156L38 149"/>
+<path id="ltrHtrace" class="h-trace" d="M33 156V35" stroke-width="4" pathLength="100"/>
+</g>
+<g fill="none" stroke="#6cb9ff" stroke-width="1.6" stroke-linecap="round">
+<path id="ltrDeltaDim" d="M76 24H95M76 20V28M95 20V28"/>
+</g>
+<text x="17" y="94" text-anchor="middle" class="h-caption">H</text>
+<text x="16" y="108" text-anchor="middle" class="h-caption" id="ltrHRead" style="font-size:10px">mm</text>
+<text x="115" y="16" text-anchor="middle" style="fill:#6cb9ff">Δ · Offset</text>
+<text x="132" y="181" text-anchor="middle">H = Rad-Héicht</text>
+<text x="132" y="193" text-anchor="middle" style="font-size:10px;fill:var(--muted-foreground)">tëscht den zwee Moosspunkten</text>
 </svg>
 <div class="section">
-<label class="field">Vertikalen Ofstand H (mm)<input type="number" step="any" min="0" class="form-control" data-key="camH" placeholder="Moosshéicht"></label>
+<label class="field">Rad-Héicht H (mm)<input type="number" step="any" min="0" class="form-control" data-key="camH" placeholder="z. B. 500"></label><p class="text-small text-muted">Mooss vertikal vun ënnen bis uewen um Rad (giel Punkten). Wann s du d’Felg moosst: H = Héicht tëscht deenen zwee Felge-Moosspunkten. Δ gëtt op deene selwechte Punkte gemooss.</p>
 <div class="pair">
 <label class="field">Δ Lénks (mm)<input type="number" step="any" class="form-control" data-key="camL" placeholder="−5"></label>
 <label class="field">Δ Riets (mm)<input type="number" step="any" class="form-control" data-key="camR" placeholder="−5"></label>
@@ -262,7 +283,15 @@
  set('ltrToeResult',Number.isFinite(t)?'Ist: '+signed(t)+' mm · '+(t>0?'Pince':t<0?'Ouverture':'Parallel'):'Ist: — mm');
  set('ltrToeDiff',Number.isFinite(diff(t,tt))?'Differenz zum Soll: '+signed(t-tt)+' mm':'');
  let visual=Number.isFinite(t)?t:Number.isFinite(tt)?tt:0;let a=Math.max(-12,Math.min(12,visual*1.1));q('#ltrToeL').setAttribute('transform','rotate('+a+' 26.5 77.5)');q('#ltrToeR').setAttribute('transform','rotate('+(-a)+' 115.5 77.5)');
- const ca=x=>Math.max(-15,Math.min(15,Number.isFinite(x)?x*3:0));q('#ltrCamL').setAttribute('transform','rotate('+(-ca(cl))+' 25.5 125)');q('#ltrCamR').setAttribute('transform','rotate('+ca(cr)+' 116.5 125)');
+ const ca=x=>Math.max(-15,Math.min(15,Number.isFinite(x)?x*3:-8));
+ const leftAngle=-ca(cl),rightAngle=ca(cr),rad=leftAngle*Math.PI/180;
+ q('#ltrCamL').setAttribute('transform','rotate('+leftAngle+' 76 156)');q('#ltrCamR').setAttribute('transform','rotate('+rightAngle+' 174 156)');
+ const topX=76+121*Math.sin(rad),topY=156-121*Math.cos(rad);
+ q('#ltrHtop').setAttribute('d','M33 '+topY+'H'+topX);
+ q('#ltrHdim').setAttribute('d','M33 156V'+topY+'M28 '+(topY+7)+'L33 '+topY+'L38 '+(topY+7)+'M28 149L33 156L38 149');
+ q('#ltrHtrace').setAttribute('d','M33 156V'+topY);
+ q('#ltrDeltaDim').setAttribute('d','M76 24H'+topX+'M76 20V28M'+topX+' 20V28');
+ q('#ltrHRead').textContent=v(d,'camH')>0?num(v(d,'camH'))+' mm':'mm';
  set('ltrCamResult','Ist: L '+signed(cl)+'° / R '+signed(cr)+'°');
  set('ltrCamDiff',Number.isFinite(ct)?'Differenz zum Soll: L '+signed(diff(cl,ct))+'° / R '+signed(diff(cr,ct))+'°':'');
  const l=v(d,'casterL'),r=v(d,'casterR');
