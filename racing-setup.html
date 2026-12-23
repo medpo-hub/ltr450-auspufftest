@@ -21,6 +21,12 @@
 #ltrRaceTool .measure svg{width:100%;height:auto;display:block}
 #ltrRaceTool .camMeasure{grid-template-columns: minmax(200px,270px) 1fr}
 #ltrRaceTool .camMeasure svg{max-width:270px}
+#ltrRaceTool .casterMeasure{grid-template-columns:minmax(200px,270px) 1fr}
+#ltrRaceTool .casterViews{display:grid;gap:6px;min-width:0}
+#ltrRaceTool .casterMeasure svg{max-width:270px}
+#ltrRaceTool svg .caster-angle{fill:#ffe328;font-size:26px;font-weight:650}
+#ltrRaceTool .caster-side .btn{font-size:13px;padding:6px 12px}
+@media(max-width:580px){#ltrRaceTool .casterMeasure{grid-template-columns:1fr}#ltrRaceTool .casterMeasure .casterViews svg{max-width:270px!important;margin:auto}#ltrRaceTool .caster-side{justify-content:center}}
 #ltrRaceTool .camViews{display:grid;gap:14px;min-width:0;align-items:center}
 #ltrRaceTool .camViews svg{width:100%;margin:auto}
 @media(max-width:480px){#ltrRaceTool .camMeasure .camViews svg{max-width:270px!important}}
@@ -156,23 +162,41 @@
 <hr>
 <div class="section">
 <h3>Nachlauf · Chasse / Caster</h3>
-<div class="measure">
-<svg viewBox="0 0 142 152" role="img" aria-label="Vue de côté. Positiv Caster: iewescht Rotule méi wäit hannen ewéi ënnescht.">
-<text x="105" y="12" text-anchor="middle">Avant →</text>
-<circle class="tire" cx="77" cy="90" r="44"/><circle class="outline" cx="77" cy="90" r="23"/>
-<path class="outline" d="M5 58H56M5 116H88M5 137H137"/>
-<path class="reference" d="M88 25V139"/>
-<path class="marked" d="M47 36L100 137"/><circle class="joint" cx="57" cy="55" r="4"/><circle class="joint" cx="89" cy="116" r="4"/>
-<path class="marked" d="M57 25H88M57 21V29M88 21V29"/>
-<text x="70" y="20" text-anchor="middle">Δ</text>
+<div class="measure casterMeasure">
+<div class="casterViews">
+<div class="viz-row caster-side" role="group" aria-label="Rad fir d’Caster-Animatioun">
+<button class="btn" type="button" data-caster-side="L" aria-pressed="true">Lénks</button>
+<button class="btn" type="button" data-caster-side="R" aria-pressed="false">Riets</button>
+</div>
+<svg id="ltrCasterDiagram" viewBox="0 0 270 209" role="img" aria-label="Caster Wénkel a Grad tëscht der Vertikaler an der Achs vun den zwou Rotulen. Positiv: iewescht Rotule méi wäit hannen.">
+<text x="20" y="13">Hannen</text><text x="250" y="13" text-anchor="end">Vir →</text>
+<circle class="tire" cx="135" cy="111" r="67"/>
+<circle class="outline" cx="135" cy="111" r="41"/>
+<circle class="outline" cx="135" cy="111" r="12"/>
+<path class="outline" d="M12 180H257"/>
+<path class="outline" d="M23 58V145M23 145H132"/>
+<path id="ltrCasterArm" class="outline" d="M23 58H132"/>
+<path class="reference" d="M132 20V180"/>
+<text x="142" y="29" style="fill:var(--muted-foreground)">Vertikal</text>
+<path id="ltrCasterWedge" d="M132 145L132 75A70 70 0 0 0 122 76Z" fill="#ffe328" opacity=".17"/>
+<path id="ltrCasterArc" d="M132 75A70 70 0 0 0 122 76" fill="none" stroke="#ffe328" stroke-width="2.5" stroke-linecap="round"/>
+<path id="ltrCasterAxis" d="M132 24L132 145L132 178" stroke="#ffe328" stroke-width="3" stroke-linecap="round" fill="none"/>
+<circle id="ltrCasterUpper" cx="132" cy="45" r="5.5" class="joint"/>
+<circle cx="132" cy="145" r="5.5" class="joint"/>
+<text x="15" y="43" style="font-size:10px">Iewescht</text><text x="15" y="54" style="font-size:10px">Rotule</text>
+<text x="15" y="163" style="font-size:10px">Ënnescht Rotule</text>
+<text x="174" y="77" class="caster-angle" id="ltrCasterAngle">+8°</text>
+<text x="174" y="92" style="font-size:10px;fill:var(--muted-foreground)">α · Caster</text>
+<text x="135" y="199" text-anchor="middle" id="ltrCasterIllustration" style="font-size:11px;fill:var(--muted-foreground)">Beispill · Suzuki Original</text>
 </svg>
+</div>
 <div class="section">
 <div class="pair">
 <label class="field">Caster Lénks (°)<input type="number" step="any" class="form-control" data-key="casterL" placeholder="Moossen"></label>
 <label class="field">Caster Riets (°)<input type="number" step="any" class="form-control" data-key="casterR" placeholder="Moossen"></label>
 </div>
 <label class="field">Däin Sollwäert (°)<input type="number" step="any" class="form-control" data-key="casterTarget" placeholder="Net festgeluecht"></label>
-<div id="ltrCasterDiff" class="text-small text-muted" aria-live="polite"></div>
+<div id="ltrCasterDiff" class="text-small text-muted" aria-live="polite"></div><p class="text-small text-muted">Giel Achs = Verbindung vun de Rotulen; gro gestrechelt = Vertikal. De Wénkel α ass d’Chasse a Grad. Positiv: iewescht Rotule méi wäit hannen.</p>
 </div>
 </div>
 </div>
@@ -271,7 +295,7 @@
  const storageKey='ltr450-racing-setup-v1';
  try { const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');
  for(const k of Object.keys(profiles)) if(saved[k] && typeof saved[k]==='object') Object.assign(profiles[k].data,saved[k]); } catch {}
- let active='sand',page='geometry';
+ let active='sand',page='geometry',casterSide='L',casterDrawn=0,casterAim=NaN,casterFrame=0;
  const fields=qa('[data-key]');
  const v=(d,k)=>d[k]!==undefined&&d[k]!==''&&d[k]!==null?Number(d[k]):NaN;
  const num=x=>Number.isFinite(x)?Number(x.toFixed(2)).toLocaleString('de-LU'):'—';
@@ -300,6 +324,30 @@
  const p=profiles[active],d=p.data;let lines=['LTR 450 RACING SETUP · '+p.name,'Pol Medernach',p.ref,'',...rows.map(([label,fn])=>label+': '+fn(d)),'','Detailwäerter:'];
  fields.forEach(el=>{let key=el.dataset.key, label=el.closest('label')?.textContent.trim().split('Net bewäert')[0]||key;if(el.tagName==='SELECT')label=key;if(el.type==='checkbox')lines.push(label+': '+(d[key]?'OK':'Offen'));else if(d[key]!==undefined&&d[key]!=='')lines.push(label+': '+d[key]);});q('#ltrExport').value=lines.join('\n');
  }
+ function paintCaster(a){
+ const rad=a*Math.PI/180, px=132,py=145, X=dist=>px-dist*Math.sin(rad),Y=dist=>py-dist*Math.cos(rad);
+ const p1=[X(121),Y(121)],p2=[X(-33),Y(-33)],upper=[X(100),Y(100)],arc=[X(70),Y(70)],sweep=a>=0?0:1;
+ q('#ltrCasterAxis').setAttribute('d','M'+p1.join(' ')+'L'+p2.join(' '));
+ q('#ltrCasterUpper').setAttribute('cx',upper[0]);q('#ltrCasterUpper').setAttribute('cy',upper[1]);
+ q('#ltrCasterArm').setAttribute('d','M23 58L'+upper.join(' '));
+ const arcPath='M132 75A70 70 0 0 '+sweep+' '+arc.join(' ');
+ q('#ltrCasterArc').setAttribute('d',Math.abs(a)<.001?'M132 75':arcPath);
+ q('#ltrCasterWedge').setAttribute('d',Math.abs(a)<.001?'M132 145':'M132 145L132 75A70 70 0 0 '+sweep+' '+arc.join(' ')+'Z');
+ }
+ function updateCaster(d){
+ let actual=v(d,'caster'+casterSide),target=v(d,'casterTarget'),chosen=Number.isFinite(actual)?actual:Number.isFinite(target)?target:8;
+ let source=Number.isFinite(actual)?'Ist · '+(casterSide==='L'?'Lénks':'Riets'):Number.isFinite(target)?'Sollwäert':'Beispill · Suzuki Original';
+ q('#ltrCasterAngle').textContent=signed(chosen)+'°';
+ const visual=Math.max(-35,Math.min(35,chosen));
+ q('#ltrCasterIllustration').textContent=source+(visual!==chosen?' · Skizz begrenzt':'');
+ qa('[data-caster-side]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.casterSide===casterSide)));
+ if(visual===casterAim)return;
+ casterAim=visual;cancelAnimationFrame(casterFrame);const from=casterDrawn;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){casterDrawn=visual;paintCaster(visual);return;}
+ const start=performance.now();
+ function frame(now){const t=Math.min(1,(now-start)/440), eased=1-Math.pow(1-t,3);casterDrawn=from+(visual-from)*eased;paintCaster(casterDrawn);if(t<1)casterFrame=requestAnimationFrame(frame);}
+ casterFrame=requestAnimationFrame(frame);
+ }
  function update(){
  const d=profiles[active].data,t=toe(d),cl=cam(d,'camL'),cr=cam(d,'camR'),tt=v(d,'toeTarget'),ct=v(d,'camTarget'),cast=v(d,'casterTarget');
  set('ltrToeResult',Number.isFinite(t)?'Ist: '+signed(t)+' mm · '+(t>0?'Pince':t<0?'Ouverture':'Parallel'):'Ist: — mm');
@@ -317,13 +365,15 @@
  q('#ltrWheelHeightValue').textContent=v(d,'camH')>0?num(v(d,'camH'))+' mm':'mm';
  set('ltrCamResult','Ist: L '+signed(cl)+'° / R '+signed(cr)+'°');
  set('ltrCamDiff',Number.isFinite(ct)?'Differenz zum Soll: L '+signed(diff(cl,ct))+'° / R '+signed(diff(cr,ct))+'°':'');
- const l=v(d,'casterL'),r=v(d,'casterR');
+ const l=v(d,'casterL'),r=v(d,'casterR');updateCaster(d);
  set('ltrCasterDiff','L − R: '+signed(diff(l,r))+'°'+(Number.isFinite(cast)?' · Soll-Differenz L '+signed(diff(l,cast))+'° / R '+signed(diff(r,cast))+'°':''));
  set('ltrRake','Differenz vir − hannen: '+signed(diff(v(d,'heightF'),v(d,'heightR')))+' mm');
  set('ltrSagF','Sag vir: '+sag(d,'F'));set('ltrSagR','Sag hannen: '+sag(d,'R'));set('ltrRatio','Sekundäriwwersetzung: '+num(ratio(d)));
  summary();
  }
- fields.forEach(el=>el.addEventListener('input',()=>{save();update();}));
+ fields.forEach(el=>el.addEventListener('input',()=>{if(el.dataset.key==='casterL'||el.dataset.key==='casterR')casterSide=el.dataset.key.slice(-1);save();update();}));
+ qa('[data-caster-side]').forEach(b=>b.addEventListener('click',()=>{casterSide=b.dataset.casterSide;updateCaster(profiles[active].data);}));
+ ['casterL','casterR'].forEach(k=>q('[data-key="'+k+'"]').addEventListener('focus',()=>{casterSide=k.slice(-1);updateCaster(profiles[active].data);}));
  qa('[data-profile]').forEach(b=>b.addEventListener('click',()=>{save();active=b.dataset.profile;load();}));
  qa('[data-page]').forEach(b=>b.addEventListener('click',()=>{page=b.dataset.page;qa('[data-page]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.page===page)));qa('[data-panel]').forEach(x=>x.hidden=x.dataset.panel!==page);update();}));
  q('#copySetup').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(q('#ltrExport').value);q('#exportStatus').textContent='Protokoll kopéiert.';}catch{q('#ltrExport').select();q('#exportStatus').textContent='Text markéiert – elo kopéieren.';}});
