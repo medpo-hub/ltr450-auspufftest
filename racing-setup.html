@@ -21,6 +21,9 @@
 #ltrRaceTool .measure svg{width:100%;height:auto;display:block}
 #ltrRaceTool .camMeasure{grid-template-columns: minmax(200px,270px) 1fr}
 #ltrRaceTool .camMeasure svg{max-width:270px}
+#ltrRaceTool .camViews{display:grid;gap:14px;min-width:0;align-items:center}
+#ltrRaceTool .camViews svg{width:100%;margin:auto}
+@media(max-width:480px){#ltrRaceTool .camMeasure .camViews svg{max-width:270px!important}}
 #ltrRaceTool .h-caption{fill:#ffe328!important;font-weight:650}
 #ltrRaceTool .h-trace{stroke-dasharray:100;stroke-dashoffset:100;animation:ltrHeightSweep 1.8s ease-in-out 3}
 #ltrRaceTool .camMeasure:has([data-key=camH]:focus) .h-trace{animation:ltrHeightFocus 1.8s ease-in-out 3}
@@ -98,6 +101,24 @@
 <div class="section">
 <h3>Sturz · Carrossage / Camber</h3>
 <div class="measure camMeasure">
+<div class="camViews">
+<svg id="ltrWheelHeight" viewBox="0 0 270 150" role="img" aria-label="Rad vun der Säit: H ass de Mooss vun der ganzer Rad-Héicht, vum ënneschte bis zum ieweschte Moosspunkt.">
+<circle cx="75" cy="75" r="61" fill="#141b24" stroke="currentColor" stroke-width="2"/>
+<circle cx="75" cy="75" r="57" fill="none" stroke="#718092" stroke-width="6" stroke-dasharray="7 3"/>
+<circle cx="75" cy="75" r="36" fill="#2c3949" stroke="#acbac8" stroke-width="1.5"/>
+<circle cx="75" cy="75" r="13" fill="#101419" stroke="#acbac8" stroke-width="1.5"/>
+<path d="M75 39V62M75 88V111M39 75H62M88 75H111M50 50L66 66M84 84L100 100M50 100L66 84M84 66L100 50" stroke="#8998a9" stroke-width="3" stroke-linecap="round"/>
+<g fill="none" stroke="#ffe328" stroke-width="1.6" stroke-linecap="round">
+<path d="M75 14H152M75 136H152" stroke-dasharray="4 3"/>
+<path d="M152 14V136M147 21L152 14L157 21M147 129L152 136L157 129"/>
+<path class="h-trace" d="M152 136V14" pathLength="100" stroke-width="4"/>
+</g>
+<circle cx="75" cy="14" r="3.5" fill="#ffe328"/><circle cx="75" cy="136" r="3.5" fill="#ffe328"/>
+<text x="164" y="61" class="h-caption" style="font-size:15px">H =</text>
+<text x="164" y="79" class="h-caption" style="font-size:15px">Rad-Héicht</text>
+<text x="164" y="96" class="h-caption" id="ltrWheelHeightValue" style="font-size:12px">mm</text>
+<text x="75" y="149" text-anchor="middle" style="font-size:10px">Vue de côté</text>
+</svg>
 <svg id="ltrCamDiagram" viewBox="0 0 240 195" role="img" aria-label="H ass d'Rad-Héicht, de vertikalen Ofstand tëscht dem ieweschten an ënneschte Moosspunkt um Rad.">
 <path class="outline" d="M37 163H229M90 95L110 70H139L160 95M90 120H160"/>
 <path class="reference" d="M76 25V163M174 25V163"/>
@@ -118,8 +139,9 @@
 <text x="132" y="181" text-anchor="middle">H = Rad-Héicht</text>
 <text x="132" y="193" text-anchor="middle" style="font-size:10px;fill:var(--muted-foreground)">tëscht den zwee Moosspunkten</text>
 </svg>
+</div>
 <div class="section">
-<label class="field">Rad-Héicht H (mm)<input type="number" step="any" min="0" class="form-control" data-key="camH" placeholder="z. B. 500"></label><p class="text-small text-muted">Mooss vertikal vun ënnen bis uewen um Rad (giel Punkten). Wann s du d’Felg moosst: H = Héicht tëscht deenen zwee Felge-Moosspunkten. Δ gëtt op deene selwechte Punkte gemooss.</p>
+<label class="field">Vertikalen Ofstand H = Rad-Héicht (mm)<input type="number" step="any" min="0" class="form-control" data-key="camH" placeholder="z. B. 500"></label><p class="text-small text-muted">Mooss vertikal vun ënnen bis uewen um Rad (giel Punkten). Wann s du d’Felg moosst: H = Héicht tëscht deenen zwee Felge-Moosspunkten. Δ gëtt op deene selwechte Punkte gemooss.</p>
 <div class="pair">
 <label class="field">Δ Lénks (mm)<input type="number" step="any" class="form-control" data-key="camL" placeholder="−5"></label>
 <label class="field">Δ Riets (mm)<input type="number" step="any" class="form-control" data-key="camR" placeholder="−5"></label>
@@ -291,7 +313,8 @@
  q('#ltrHdim').setAttribute('d','M33 156V'+topY+'M28 '+(topY+7)+'L33 '+topY+'L38 '+(topY+7)+'M28 149L33 156L38 149');
  q('#ltrHtrace').setAttribute('d','M33 156V'+topY);
  q('#ltrDeltaDim').setAttribute('d','M76 24H'+topX+'M76 20V28M'+topX+' 20V28');
- q('#ltrHRead').textContent=v(d,'camH')>0?num(v(d,'camH'))+' mm':'mm';
+ q('#ltrHRead').textContent=v(d,'camH')>0?num(v(d,'camH')):'mm';
+ q('#ltrWheelHeightValue').textContent=v(d,'camH')>0?num(v(d,'camH'))+' mm':'mm';
  set('ltrCamResult','Ist: L '+signed(cl)+'° / R '+signed(cr)+'°');
  set('ltrCamDiff',Number.isFinite(ct)?'Differenz zum Soll: L '+signed(diff(cl,ct))+'° / R '+signed(diff(cr,ct))+'°':'');
  const l=v(d,'casterL'),r=v(d,'casterR');
