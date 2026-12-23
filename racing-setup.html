@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="lb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LT-R 450 · Racing Setup</title>
+<style>
+:root{color-scheme:dark;--background:#101419;--foreground:#eff4fa;--muted-foreground:#acbac8;--viz-series-1:#ffe328;--font-size-base:16px;--yellow:#ffe328;--blue:#3475ff}
+*{box-sizing:border-box}body{max-width:1060px;margin:auto;padding:20px;color:var(--foreground);background:var(--background);font:16px system-ui;font-variant-numeric:tabular-nums}a{color:var(--yellow)}b{color:var(--yellow);font:800 13px monospace;letter-spacing:1px}h1{font-size:clamp(32px,5vw,46px);margin:4px 0;font-style:italic;letter-spacing:-1px}h2,h3,p{margin:0}h3{font-size:19px}p,label{line-height:1.55}label{font-size:14px;color:#cad3df}.text-small{font-size:13px}.text-muted{color:#acbac8}.viz-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.btn,input,select,textarea{font:inherit;background:#10151c;border:1px solid #465260;border-radius:6px;color:inherit;padding:10px}.btn{cursor:pointer;font-weight:650}.btn[aria-pressed=true]{background:#102861;border-color:#ffe328;color:#ffe328}.btn:hover{border-color:#ffe328}.section,.panel{min-width:0}.panel{padding:18px;border:1px solid #394553;border-top:4px solid #3475ff;background:#1b222b;border-radius:6px}.profile{padding:14px;background:#1b222b;border-left:4px solid #ffe328}.form-check{display:flex;align-items:start;gap:8px}.form-check input{flex-shrink:0;width:18px;height:18px}.form-check label{color:inherit}.table-responsive{overflow-x:auto}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{text-align:left;padding:8px;border-top:1px solid #394553;overflow-wrap:anywhere;min-width:74px}.table th{color:#acbac8}.table td{color:#eff4fa}.summary{font-family:monospace!important;font-size:13px!important}.measurement{color:#ffe328}hr{border:0;border-top:1px solid #394553}details{font-size:13px;color:#acbac8}#backlink{display:inline-block;margin-bottom:16px;text-decoration:none}
+@media(max-width:480px){body{padding:12px}.panel{padding:12px}.btn{padding:8px;font-size:14px}.form-control{font-size:16px}}
+@media print{body{background:white!important;color:black!important;padding:0}.no-print,#backlink,.viz-row,details,#saveStatus{display:none!important}.panel,.profile{background:white!important;border-color:#bbb;color:black;padding:5px}.table td,.table th,b,h1,h3,p,label,.measurement,.text-muted{color:black!important}.summary{border:0;color:black!important;background:white!important;height:470px}.table td,.table th{padding:3px}}
+</style></head><body><a id="backlink" href="index.html">← Zréck op d’Startsäit</a>
+<div id="ltrRaceTool">
+<style>
+#ltrRaceTool{display:grid;gap:14px}
+#ltrRaceTool .top{display:grid;gap:4px;padding-right:60px}
+#ltrRaceTool .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#ltrRaceTool .triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#ltrRaceTool .field{display:grid;gap:4px;min-width:0;margin:0}
+#ltrRaceTool .field input,#ltrRaceTool .field select,#ltrRaceTool textarea{min-width:0;width:100%;box-sizing:border-box}
+#ltrRaceTool .section{display:grid;gap:9px}
+#ltrRaceTool .panel{display:grid;gap:12px}
+#ltrRaceTool .result{display:grid;gap:4px}
+#ltrRaceTool .measure{display:grid;grid-template-columns:142px 1fr;gap:12px;align-items:center}
+#ltrRaceTool .measure svg{width:100%;height:auto;display:block}
+#ltrRaceTool .measure svg text{font-family:inherit;font-size:12px;fill:var(--foreground)}
+#ltrRaceTool .outline{stroke:var(--foreground);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#ltrRaceTool .tire{fill:color-mix(in srgb,var(--foreground) 15%,var(--background));stroke:var(--foreground);stroke-width:1.4}
+#ltrRaceTool .reference{stroke:var(--muted-foreground);stroke-width:1;stroke-dasharray:4 4;fill:none}
+#ltrRaceTool .marked{stroke:var(--viz-series-1);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#ltrRaceTool .joint{fill:var(--background);stroke:var(--viz-series-1);stroke-width:2}
+#ltrRaceTool .measurement{font-weight:500;line-height:1.3}
+#ltrRaceTool .muted{color:var(--muted-foreground)}
+#ltrRaceTool .profile{display:grid;gap:8px}
+#ltrRaceTool .reference-info{display:grid;gap:5px}
+#ltrRaceTool .summary{white-space:pre-wrap;overflow-wrap:anywhere}
+#ltrRaceTool .btn{flex-shrink:0}
+#ltrRaceTool hr{margin:0}
+#ltrRaceTool [hidden]{display:none!important}
+@media(max-width:480px){#ltrRaceTool .triple{grid-template-columns:1fr}#ltrRaceTool .measure{grid-template-columns:1fr}#ltrRaceTool .measure svg{max-width:180px;margin:auto}#ltrRaceTool .top{padding-right:36px}}
+</style>
+<div class="top">
+<b>MEDERNACH QUAD RACING · SUZUKI LT-R 450</b>
+<h1>Racing Setup</h1>
+<p class="text-small text-muted">Pol Medernach · Suzuki LT-R450 · ELKA / FOX</p>
+</div>
+<div class="profile">
+<div class="viz-row" role="group" aria-label="Racing Profil">
+<button type="button" class="btn" data-profile="sand" aria-pressed="true">Sand / Touquet</button>
+<button type="button" class="btn" data-profile="hardpack" aria-pressed="false">MX Hardpack</button>
+<button type="button" class="btn" data-profile="supermoto" aria-pressed="false">Supermoto</button>
+</div>
+<div class="reference-info" aria-live="polite">
+<h3 id="ltrProfileTitle">Beach Race</h3>
+<p id="ltrProfileRef"></p>
+<p id="ltrProfileSource" class="text-small text-muted"></p>
+<p class="text-small text-muted">Suzuki Original: Caster +8°, Camber −3°, Toe 0 ±4 mm (Werkstatthandbuch). Aftermarket-Geometrie separat ofklären.</p>
+</div>
+</div>
+<div class="viz-row" role="group" aria-label="Setup Beräich">
+<button class="btn" type="button" data-page="geometry" aria-pressed="true">Geometrie</button>
+<button class="btn" type="button" data-page="suspension" aria-pressed="false">Fahrwerk</button>
+<button class="btn" type="button" data-page="track" aria-pressed="false">Test &amp; Setup</button>
+<button class="btn" type="button" data-page="summary" aria-pressed="false">Verglach</button>
+</div>
+<hr>
+<section class="panel" data-panel="geometry">
+<div class="section">
+<h3>Spur · Pince / Toe</h3>
+<div class="measure">
+<svg viewBox="0 0 142 154" role="img" aria-label="Draufsicht: A vir, B hannen. Positiv Toe-in wann B méi grouss ass wéi A.">
+<text x="71" y="12" text-anchor="middle">Avant ↑</text>
+<path class="reference" d="M71 18V142"/>
+<g id="ltrToeL"><rect x="14" y="26" width="25" height="103" rx="6" class="tire"/><path class="outline" d="M21 31V124M32 31V124"/></g>
+<g id="ltrToeR"><rect x="103" y="26" width="25" height="103" rx="6" class="tire"/><path class="outline" d="M110 31V124M121 31V124"/></g>
+<path class="outline" d="M39 78H103M58 62H84V95H58Z"/>
+<path class="marked" d="M42 35H100M42 31V39M100 31V39M42 120H100M42 116V124M100 116V124"/>
+<text x="71" y="31" text-anchor="middle">A</text><text x="71" y="138" text-anchor="middle">B</text>
+<text x="71" y="151" text-anchor="middle">B − A</text>
+</svg>
+<div class="section">
+<div class="pair">
+<label class="field">A · Vir (mm)<input type="number" step="any" min="0" class="form-control" data-key="toeA" placeholder="1200"></label>
+<label class="field">B · Hannen (mm)<input type="number" step="any" min="0" class="form-control" data-key="toeB" placeholder="1205"></label>
+</div>
+<label class="field">Däin Sollwäert, total (mm)<input type="number" step="any" class="form-control" data-key="toeTarget" placeholder="Net festgeluecht"></label>
+<div aria-live="polite"><div class="measurement tabular-nums" id="ltrToeResult">—</div><div class="text-small text-muted" id="ltrToeDiff"></div></div>
+</div>
+</div>
+</div>
+<hr>
+<div class="section">
+<h3>Sturz · Carrossage / Camber</h3>
+<div class="measure">
+<svg viewBox="0 0 142 146" role="img" aria-label="Vue de face: negativ Camber wann d'Spëtzt vum Rad no bannen geneigt ass.">
+<path class="outline" d="M5 130H137M36 83L61 65H81L106 83M36 104H106"/>
+<path class="reference" d="M13 18V130M129 18V130"/>
+<g id="ltrCamL"><rect x="14" y="22" width="23" height="106" rx="6" class="tire"/><path class="outline" d="M21 29V122M30 29V122"/></g>
+<g id="ltrCamR"><rect x="105" y="22" width="23" height="106" rx="6" class="tire"/><path class="outline" d="M112 29V122M121 29V122"/></g>
+<path class="marked" d="M13 16H31M13 12V20M31 12V20"/>
+<text x="70" y="12" text-anchor="middle">Δ</text>
+<text x="71" y="143" text-anchor="middle">Vue avant</text>
+</svg>
+<div class="section">
+<label class="field">Vertikalen Ofstand H (mm)<input type="number" step="any" min="0" class="form-control" data-key="camH" placeholder="Moosshéicht"></label>
+<div class="pair">
+<label class="field">Δ Lénks (mm)<input type="number" step="any" class="form-control" data-key="camL" placeholder="−5"></label>
+<label class="field">Δ Riets (mm)<input type="number" step="any" class="form-control" data-key="camR" placeholder="−5"></label>
+</div>
+<div class="text-small text-muted">Δ = horizontal Verschiebung uewe géintiwwer ënnen; no bannen = negativ.</div>
+<div class="measurement tabular-nums" id="ltrCamResult" aria-live="polite">L — / R —</div>
+<label class="field">Däin Sollwäert pro Rad (°)<input type="number" step="any" class="form-control" data-key="camTarget" placeholder="Net festgeluecht"></label>
+<div class="text-small text-muted" id="ltrCamDiff"></div>
+</div>
+</div>
+</div>
+<hr>
+<div class="section">
+<h3>Nachlauf · Chasse / Caster</h3>
+<div class="measure">
+<svg viewBox="0 0 142 152" role="img" aria-label="Vue de côté. Positiv Caster: iewescht Rotule méi wäit hannen ewéi ënnescht.">
+<text x="105" y="12" text-anchor="middle">Avant →</text>
+<circle class="tire" cx="77" cy="90" r="44"/><circle class="outline" cx="77" cy="90" r="23"/>
+<path class="outline" d="M5 58H56M5 116H88M5 137H137"/>
+<path class="reference" d="M88 25V139"/>
+<path class="marked" d="M47 36L100 137"/><circle class="joint" cx="57" cy="55" r="4"/><circle class="joint" cx="89" cy="116" r="4"/>
+<path class="marked" d="M57 25H88M57 21V29M88 21V29"/>
+<text x="70" y="20" text-anchor="middle">Δ</text>
+</svg>
+<div class="section">
+<div class="pair">
+<label class="field">Caster Lénks (°)<input type="number" step="any" class="form-control" data-key="casterL" placeholder="Moossen"></label>
+<label class="field">Caster Riets (°)<input type="number" step="any" class="form-control" data-key="casterR" placeholder="Moossen"></label>
+</div>
+<label class="field">Däin Sollwäert (°)<input type="number" step="any" class="form-control" data-key="casterTarget" placeholder="Net festgeluecht"></label>
+<div id="ltrCasterDiff" class="text-small text-muted" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<p class="text-small text-muted">Schemaen vereinfacht; Radwénkele visuell verstäerkt. Mooss ëmmer op der selwechter Héicht, mam Fuerer a riichtem Lenker.</p>
+</section>
+<section class="panel" data-panel="suspension" hidden>
+<h3>Suspension &amp; Ride Height</h3>
+<label class="field">Dämpfer / Setup<input class="form-control" data-key="shock" placeholder="ELKA Stage 4/5, FOX ..."></label>
+<div class="pair">
+<label class="field">Fuerergewiicht inkl. Equipement (kg)<input class="form-control" type="number" step="any" min="0" data-key="weight" placeholder="95"></label>
+<label class="field">Linkage / A-Arms<input class="form-control" data-key="arms" placeholder="Typ"></label>
+</div>
+<h3>Ride Height · Chassis-Buedem</h3>
+<div class="pair">
+<label class="field">Vir mat Fuerer (mm)<input class="form-control" type="number" step="any" min="0" data-key="heightF"></label>
+<label class="field">Hannen mat Fuerer (mm)<input class="form-control" type="number" step="any" min="0" data-key="heightR"></label>
+</div>
+<div class="measurement" id="ltrRake" aria-live="polite">Differenz vir − hannen: —</div>
+<h3>Race Sag · Vertikalen Radwee</h3>
+<p class="text-small text-muted">Achs-zu-Chassis: selwechte Moosspunkt bei voller Ausfederung an ënner Fuererlaascht.</p>
+<div class="triple">
+<label class="field">Achs-Distanz vir, voll (mm)<input class="form-control" type="number" step="any" min="0" data-key="extF"></label>
+<label class="field">Achs-Distanz vir, Fuerer (mm)<input class="form-control" type="number" step="any" min="0" data-key="loadF"></label>
+<label class="field">Radfederwee vir (mm)<input class="form-control" type="number" step="any" min="0" data-key="travelF"></label>
+</div>
+<div class="measurement" id="ltrSagF" aria-live="polite">Sag vir —</div>
+<div class="triple">
+<label class="field">Achs-Distanz hannen, voll (mm)<input class="form-control" type="number" step="any" min="0" data-key="extR"></label>
+<label class="field">Achs-Distanz hannen, Fuerer (mm)<input class="form-control" type="number" step="any" min="0" data-key="loadR"></label>
+<label class="field">Radfederwee hannen (mm)<input class="form-control" type="number" step="any" min="0" data-key="travelR"></label>
+</div>
+<div class="measurement" id="ltrSagR" aria-live="polite">Sag hannen —</div>
+<hr>
+<h3>Dämpfer-Astellungen</h3>
+<p class="text-small text-muted">Klicks oder Touren nom jeeweilege Dämpfer-Handbuch notéieren. Keng automatesch Klick-Recommandatioun.</p>
+<div class="pair">
+<label class="field">Vir · LSC<input class="form-control" data-key="lscF" placeholder="Klicks / Touren"></label>
+<label class="field">Hannen · LSC<input class="form-control" data-key="lscR"></label>
+<label class="field">Vir · HSC<input class="form-control" data-key="hscF" placeholder="Wann disponibel"></label>
+<label class="field">Hannen · HSC<input class="form-control" data-key="hscR"></label>
+<label class="field">Vir · Rebound<input class="form-control" data-key="rebF"></label>
+<label class="field">Hannen · Rebound<input class="form-control" data-key="rebR"></label>
+<label class="field">Vir · Preload (mm)<input type="number" step="any" min="0" class="form-control" data-key="preF"></label>
+<label class="field">Hannen · Preload (mm)<input type="number" step="any" min="0" class="form-control" data-key="preR"></label>
+<label class="field">Vir · Feder (N/mm)<input type="number" step="any" min="0" class="form-control" data-key="springF"></label>
+<label class="field">Hannen · Feder (N/mm)<input type="number" step="any" min="0" class="form-control" data-key="springR"></label>
+</div>
+</section>
+<section class="panel" data-panel="track" hidden>
+<h3>Track Setup</h3>
+<div class="pair">
+<label class="field">Streck / Event<input class="form-control" data-key="event"></label>
+<label class="field">Datum<input class="form-control" type="date" data-key="date"></label>
+<label class="field">Pneuen vir<input class="form-control" data-key="tireF"></label>
+<label class="field">Pneuen hannen<input class="form-control" data-key="tireR"></label>
+<label class="field">Drock vir kal (bar)<input class="form-control" type="number" step="any" min="0" data-key="pressF"></label>
+<label class="field">Drock hannen kal (bar)<input class="form-control" type="number" step="any" min="0" data-key="pressR"></label>
+<label class="field">Ritzel (Zänn)<input class="form-control" type="number" step="1" min="1" data-key="frontGear"></label>
+<label class="field">Kettenrad (Zänn)<input class="form-control" type="number" step="1" min="1" data-key="rearGear"></label>
+</div>
+<div class="measurement" id="ltrRatio" aria-live="polite">Sekundäriwwersetzung: —</div>
+<h3>Test-Feedback</h3>
+<div class="pair">
+<label class="field">Verhalen am Agank<select class="form-select" data-key="entry"><option value="">Net bewäert</option><option>Ënnersteieren</option><option>Neutral</option><option>Iwwersteieren</option></select></label>
+<label class="field">Geruedauslaf<select class="form-select" data-key="straight"><option value="">Net bewäert</option><option>Onroueg</option><option>Neutral</option><option>Stabil</option></select></label>
+<label class="field">Buedemkontakt / Traktioun<select class="form-select" data-key="traction"><option value="">Net bewäert</option><option>Schwaach</option><option>Mëttel</option><option>Gutt</option></select></label>
+<label class="field">Bescht Ronn (mm:ss)<input class="form-control" data-key="lap" placeholder="02:15"></label>
+</div>
+<label class="field">Eng eenzel Ännerung fir den nächsten Test<textarea class="form-control" data-key="notes" rows="3" placeholder="Wat hues du geännert? Wéi war d'Resultat?"></textarea></label>
+<h3>Kontroll virum Fueren</h3>
+<label class="form-check"><input class="form-check-input" data-key="check1" type="checkbox"><span class="form-check-label">Lenkung, Rotulen a Spurstangen ouni Spill; Kontermuttern no Virgab</span></label>
+<label class="form-check"><input class="form-check-input" data-key="check2" type="checkbox"><span class="form-check-label">Fräie Laf vu Lenkung a Federwee, keng Kollisioun</span></label>
+<label class="form-check"><input class="form-check-input" data-key="check3" type="checkbox"><span class="form-check-label">Pneus, Drock, Befestigungen a Bremsen kontrolléiert</span></label>
+<label class="form-check"><input class="form-check-input" data-key="check4" type="checkbox"><span class="form-check-label">Geometrie- a Dämpferwäerter mam Spezialist ofgekläert</span></label>
+</section>
+<section class="panel" data-panel="summary" hidden>
+<h3>Setup-Verglach</h3>
+<div class="table-responsive"><table class="table table-sm"><thead><tr><th></th><th>Sand</th><th>Hardpack</th><th>Supermoto</th></tr></thead><tbody id="ltrComparison"></tbody></table></div>
+<h3>Setup-Protokoll</h3>
+<p class="text-small text-muted">Text markéieren a kopéieren, fir deng Donnéeën ze halen.</p>
+<textarea class="form-control summary" id="ltrExport" rows="14" readonly aria-label="Setup Protokoll"></textarea>
+<div class="viz-row no-print"><button class="btn" type="button" id="copySetup">Protokoll kopéieren</button><button class="btn" type="button" id="downloadSetup">TXT exportéieren</button><button class="btn" type="button" id="printSetup">Drécken / PDF</button></div><p id="exportStatus" role="status" class="text-small"></p>
+</section>
+<details class="no-print"><summary>Referenzen a Sécherheet</summary><p>Richtwäerter: <a href="https://walshrc.com/instructions-set-up/">WALSH Race Craft</a>, <a href="https://www.jetsuspension.com/toe-in-or-out/">JET Suspension</a>, <a href="https://www.4x4brasil.com.br/forum/attachments/quadriciclos-atvs/211037d1265578968-alinhamento-nos-quad-s-camber-caster-etc-setting-your-caster-camber-ingles-01.pdf">Lonestar A-Arms Guide</a>, <a href="https://www.elkasuspension.com/sports-racing-atv/stage-5/">ELKA Stage 5</a>. D’Geometrie a Klicks musse fir deng konkret Deeler validéiert ginn.</p></details>
+<p id="saveStatus" class="text-small text-muted">Deng Profiller gi separat an dësem Browser gespäichert. Fir eng Backup-Kopie de Setup-Protokoll ënner Verglach kopéieren.</p>
+</div>
+<script>
+(() => {
+ const root=document.getElementById('ltrRaceTool'); if(!root)return;
+ const q=s=>root.querySelector(s), qa=s=>Array.from(root.querySelectorAll(s));
+ const profiles={
+ sand:{name:'Sand / Beach Race', ref:'Deng Händler-Recommandatioun: Chasse ganz no hannen, Carrossage 5 mm (Moossmethod a Virzeechen nach confirméieren), Pince +5 mm total.',source:'Perséinlech Händler-Ausso; keng homologéiert Suzuki-Spezifikatioun.',data:{toeTarget:'5',event:'Enduropale du Touquet',shock:'ELKA (geplangt)',weight:''}},
+ hardpack:{name:'MX Hardpack',ref:'Lonestar MX Referenz: Caster +5 bis +7°, Camber −1 bis −3°, Toe-in +6,35 mm total. JET MX: Toe-out 1,6 bis 4,8 mm pro Rad.',source:'Verschidde Racing-A-Arms a Moossmethoden; net fir däin LTR validéiert.',data:{}},
+ supermoto:{name:'Supermoto / Asphalt',ref:'TT Racing als Vergläich (Lonestar): Caster +3 bis +4°, Camber −1°, Toe-in +6,35 mm total. JET TT: Toe-out 1,6 bis 4,8 mm pro Rad.',source:'TT / Flat Track ass nëmmen eng Referenz; keng verifizéiert Asphalt-Spezifikatioun fir den LTR.',data:{}}
+ };
+ const storageKey='ltr450-racing-setup-v1';
+ try { const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');
+ for(const k of Object.keys(profiles)) if(saved[k] && typeof saved[k]==='object') Object.assign(profiles[k].data,saved[k]); } catch {}
+ let active='sand',page='geometry';
+ const fields=qa('[data-key]');
+ const v=(d,k)=>d[k]!==undefined&&d[k]!==''&&d[k]!==null?Number(d[k]):NaN;
+ const num=x=>Number.isFinite(x)?Number(x.toFixed(2)).toLocaleString('de-LU'):'—';
+ const signed=x=>Number.isFinite(x)?(x>0?'+':'')+num(x):'—';
+ const text=(x,unit)=>Number.isFinite(x)?num(x)+' '+unit:'—';
+ const toe=d=>{let a=v(d,'toeA'),b=v(d,'toeB');return a>0&&b>0?b-a:NaN;};
+ const cam=(d,k)=>{let h=v(d,'camH'),off=v(d,k);return h>0&&Number.isFinite(off)?Math.atan2(off,h)*180/Math.PI:NaN;};
+ const diff=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)?a-b:NaN;
+ const ratio=d=>v(d,'frontGear')>0&&v(d,'rearGear')>0?v(d,'rearGear')/v(d,'frontGear'):NaN;
+ const set=(id,value)=>q('#'+id).textContent=value;
+ function sag(d,side){let ext=v(d,'ext'+side),load=v(d,'load'+side),travel=v(d,'travel'+side);if(!(ext>0&&load>0&&ext>=load))return '—';let mm=ext-load;return text(mm,'mm')+(travel>0?' · '+num(mm/travel*100)+' %':'');}
+ function save(){const d=profiles[active].data;fields.forEach(el=>{ d[el.dataset.key]=el.type==='checkbox'?el.checked:el.value; });try{localStorage.setItem(storageKey,JSON.stringify(Object.fromEntries(Object.entries(profiles).map(([k,p])=>[k,p.data]))));}catch{q('#saveStatus').textContent='Lokal Späicheren net méiglech. Kopéier de Protokoll.';}}
+ function load(){const p=profiles[active];fields.forEach(el=>{if(el.type==='checkbox')el.checked=!!p.data[el.dataset.key];else el.value=p.data[el.dataset.key]??'';});set('ltrProfileTitle',p.name);set('ltrProfileRef',p.ref);set('ltrProfileSource',p.source);qa('[data-profile]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.profile===active)));update();}
+ function summary(){const rows=[
+ ['Toe total (mm)',d=>signed(toe(d))],
+ ['Toe soll (mm)',d=>signed(v(d,'toeTarget'))],
+ ['Camber L/R (°)',d=>signed(cam(d,'camL'))+' / '+signed(cam(d,'camR'))],
+ ['Caster L/R (°)',d=>signed(v(d,'casterL'))+' / '+signed(v(d,'casterR'))],
+ ['Ride Height V/H (mm)',d=>num(v(d,'heightF'))+' / '+num(v(d,'heightR'))],
+ ['Sag V',d=>sag(d,'F')],['Sag H',d=>sag(d,'R')],
+ ['LSC V/H',d=>(d.lscF||'—')+' / '+(d.lscR||'—')],['HSC V/H',d=>(d.hscF||'—')+' / '+(d.hscR||'—')],
+ ['Rebound V/H',d=>(d.rebF||'—')+' / '+(d.rebR||'—')],
+ ['Drock V/H (bar)',d=>num(v(d,'pressF'))+' / '+num(v(d,'pressR'))],
+ ['Iwwersetzung',d=>num(ratio(d))],['Bescht Ronn',d=>d.lap||'—']
+ ];const body=q('#ltrComparison');body.replaceChildren();rows.forEach(([label,fn])=>{const tr=document.createElement('tr');[label,...Object.values(profiles).map(p=>fn(p.data))].forEach((value,i)=>{const td=document.createElement(i===0?'th':'td');td.textContent=value;tr.appendChild(td);});body.appendChild(tr);});
+ const p=profiles[active],d=p.data;let lines=['LTR 450 RACING SETUP · '+p.name,'Pol Medernach',p.ref,'',...rows.map(([label,fn])=>label+': '+fn(d)),'','Detailwäerter:'];
+ fields.forEach(el=>{let key=el.dataset.key, label=el.closest('label')?.textContent.trim().split('Net bewäert')[0]||key;if(el.tagName==='SELECT')label=key;if(el.type==='checkbox')lines.push(label+': '+(d[key]?'OK':'Offen'));else if(d[key]!==undefined&&d[key]!=='')lines.push(label+': '+d[key]);});q('#ltrExport').value=lines.join('\n');
+ }
+ function update(){
+ const d=profiles[active].data,t=toe(d),cl=cam(d,'camL'),cr=cam(d,'camR'),tt=v(d,'toeTarget'),ct=v(d,'camTarget'),cast=v(d,'casterTarget');
+ set('ltrToeResult',Number.isFinite(t)?'Ist: '+signed(t)+' mm · '+(t>0?'Pince':t<0?'Ouverture':'Parallel'):'Ist: — mm');
+ set('ltrToeDiff',Number.isFinite(diff(t,tt))?'Differenz zum Soll: '+signed(t-tt)+' mm':'');
+ let visual=Number.isFinite(t)?t:Number.isFinite(tt)?tt:0;let a=Math.max(-12,Math.min(12,visual*1.1));q('#ltrToeL').setAttribute('transform','rotate('+a+' 26.5 77.5)');q('#ltrToeR').setAttribute('transform','rotate('+(-a)+' 115.5 77.5)');
+ const ca=x=>Math.max(-15,Math.min(15,Number.isFinite(x)?x*3:0));q('#ltrCamL').setAttribute('transform','rotate('+(-ca(cl))+' 25.5 125)');q('#ltrCamR').setAttribute('transform','rotate('+ca(cr)+' 116.5 125)');
+ set('ltrCamResult','Ist: L '+signed(cl)+'° / R '+signed(cr)+'°');
+ set('ltrCamDiff',Number.isFinite(ct)?'Differenz zum Soll: L '+signed(diff(cl,ct))+'° / R '+signed(diff(cr,ct))+'°':'');
+ const l=v(d,'casterL'),r=v(d,'casterR');
+ set('ltrCasterDiff','L − R: '+signed(diff(l,r))+'°'+(Number.isFinite(cast)?' · Soll-Differenz L '+signed(diff(l,cast))+'° / R '+signed(diff(r,cast))+'°':''));
+ set('ltrRake','Differenz vir − hannen: '+signed(diff(v(d,'heightF'),v(d,'heightR')))+' mm');
+ set('ltrSagF','Sag vir: '+sag(d,'F'));set('ltrSagR','Sag hannen: '+sag(d,'R'));set('ltrRatio','Sekundäriwwersetzung: '+num(ratio(d)));
+ summary();
+ }
+ fields.forEach(el=>el.addEventListener('input',()=>{save();update();}));
+ qa('[data-profile]').forEach(b=>b.addEventListener('click',()=>{save();active=b.dataset.profile;load();}));
+ qa('[data-page]').forEach(b=>b.addEventListener('click',()=>{page=b.dataset.page;qa('[data-page]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.page===page)));qa('[data-panel]').forEach(x=>x.hidden=x.dataset.panel!==page);update();}));
+ q('#copySetup').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(q('#ltrExport').value);q('#exportStatus').textContent='Protokoll kopéiert.';}catch{q('#ltrExport').select();q('#exportStatus').textContent='Text markéiert – elo kopéieren.';}});
+ q('#downloadSetup').addEventListener('click',()=>{const a=document.createElement('a');const url=URL.createObjectURL(new Blob([q('#ltrExport').value],{type:'text/plain;charset=utf-8'}));a.href=url;a.download='LTR450-'+active+'-Setup.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+ q('#printSetup').addEventListener('click',()=>window.print());
+ load();
+})();
+</script>
+</body></html>
