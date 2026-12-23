@@ -23,6 +23,13 @@
 #ltrRaceTool .camMeasure svg{max-width:270px}
 #ltrRaceTool .casterMeasure{grid-template-columns:minmax(200px,270px) 1fr}
 #ltrRaceTool .casterViews{display:grid;gap:6px;min-width:0}
+#ltrRaceTool .casterEffects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+#ltrRaceTool .casterEffects h4,#ltrRaceTool .casterEffects p{grid-column:1/-1;margin:0}
+#ltrRaceTool .casterEffect{border:1px solid #394553;border-left:3px solid #ffe328;padding:10px;border-radius:6px}
+#ltrRaceTool .casterEffect strong{color:#ffe328;display:block;font-size:14px}
+#ltrRaceTool .casterEffect small{display:block;color:#acbac8;margin:4px 0;font-size:12px}
+#ltrRaceTool .casterEffect ul{margin:8px 0 0;padding-left:17px;font-size:13px;line-height:1.55}
+@media(max-width:680px){#ltrRaceTool .casterEffects{grid-template-columns:1fr}}
 #ltrRaceTool .casterMeasure svg{max-width:270px}
 #ltrRaceTool svg .caster-angle{fill:#ffe328;font-size:26px;font-weight:650}
 #ltrRaceTool .caster-side .btn{font-size:13px;padding:6px 12px}
@@ -197,6 +204,12 @@
 </div>
 <label class="field">Däin Sollwäert (°)<input type="number" step="any" class="form-control" data-key="casterTarget" placeholder="Net festgeluecht"></label>
 <div id="ltrCasterDiff" class="text-small text-muted" aria-live="polite"></div><p class="text-small text-muted">Giel Achs = Verbindung vun de Rotulen; gro gestrechelt = Vertikal. De Wénkel α ass d’Chasse a Grad. Positiv: iewescht Rotule méi wäit hannen.</p>
+<div class="casterEffects">
+<h4>Wat ännert sech beim Fueren?</h4>
+<div class="casterEffect"><strong>Méi positiven Nolaaf ↑</strong><small>Iewescht Rotule méi wäit hannen</small><ul><li>Méi stabile Geruedauslaf bei héijer Vitess</li><li>Méi staark Réckstellkraaft vum Guidon</li><li>Lenkung méi schwéier, manner spontan beim Alenken</li><li>Éischter interessant fir séier Sand- a Beach-Races</li></ul></div>
+<div class="casterEffect"><strong>Manner positiven Nolaaf ↓</strong><small>Iewescht Rotule méi no un d’Vertikal</small><ul><li>Lenkung méi liicht a méi direkt</li><li>Méi séier Reaktioun an enke Kéieren</li><li>Manner Selwerzentrierung; eventuell méi onroueg bei héijer Vitess</li><li>Éischter interessant fir technesch Strecken, Hardpack oder Supermoto</li></ul></div>
+<p class="text-small text-muted">Dëst si generell Tendenzen, keng fix Sollwäerter. De Caster beaflosst och de Carrossage beim Alenken. No enger Ännerung: béid Säite, Carrossage a Spur nei kontrolléieren. <a href="https://walshrc.com/instructions-set-up/" target="_blank" rel="noopener">WALSH</a> · <a href="https://www.4x4brasil.com.br/forum/attachments/quadriciclos-atvs/211037d1265578968-alinhamento-nos-quad-s-camber-caster-etc-setting-your-caster-camber-ingles-01.pdf" target="_blank" rel="noopener">Lonestar Racing</a></p>
+</div>
 </div>
 </div>
 </div>
